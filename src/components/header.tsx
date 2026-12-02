@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Moon, Plus, Search, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -17,10 +17,10 @@ const links = [
 
 function GlobeBadgeIcon({ lang }: { lang: "ru" | "en" }) {
   return (
-    <div className="relative inline-flex h-7 w-7 items-center justify-center text-white">
+    <div className="relative inline-flex h-6 w-6 items-center justify-center text-white">
       <svg
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -32,7 +32,7 @@ function GlobeBadgeIcon({ lang }: { lang: "ru" | "en" }) {
         <path d="M2 12h20" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-      <span className="absolute rounded bg-[#0F1115] px-1 text-[9px] font-black leading-none tracking-tighter text-[#38BDF8]">
+      <span className="absolute rounded bg-[#0F1115] px-0.5 text-[8px] font-black leading-none tracking-tighter text-[#38BDF8]">
         {lang.toUpperCase()}
       </span>
     </div>
@@ -80,23 +80,21 @@ export function Header() {
       className="sticky top-0 z-40 border-b border-line text-fg transition-colors"
       style={{ backgroundColor: "#0F1115", color: "#FFFFFF" }}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3">
-        {/* Мобильная верхняя строка: Бургер слева — Логотип строго по центру — Лупа и Глобус справа */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center md:hidden">
-          <div className="flex items-center justify-start">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen((prev) => !prev);
-                setMobileSearchOpen(false);
-              }}
-              aria-label={mobileMenuOpen ? t.close : "Menu"}
-              aria-expanded={mobileMenuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center text-white transition hover:text-[#38BDF8]"
-            >
-              {mobileMenuOpen ? <X size={26} strokeWidth={2} /> : <Menu size={26} strokeWidth={2} />}
-            </button>
-          </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-3 py-3 sm:px-4">
+        {/* Мобильная верхняя строка: равномерно в один ряд слева направо */}
+        <div className="flex w-full items-center justify-between md:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen((prev) => !prev);
+              setMobileSearchOpen(false);
+            }}
+            aria-label={mobileMenuOpen ? t.close : "Menu"}
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-white transition hover:text-[#38BDF8]"
+          >
+            {mobileMenuOpen ? <X size={24} strokeWidth={2} /> : <Menu size={24} strokeWidth={2} />}
+          </button>
 
           <Link
             href="/"
@@ -104,38 +102,54 @@ export function Header() {
               setMobileMenuOpen(false);
               setMobileSearchOpen(false);
             }}
-            className="flex justify-center"
+            className="shrink-0 origin-center scale-[0.82] min-[390px]:scale-[0.92]"
           >
             <Logo />
           </Link>
 
-          <div className="flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileSearchOpen((prev) => !prev);
-                setMobileMenuOpen(false);
-              }}
-              aria-label="Search code"
-              className={`inline-flex h-9 w-9 items-center justify-center transition ${
-                mobileSearchOpen ? "text-[#38BDF8]" : "text-white hover:text-[#38BDF8]"
-              }`}
-            >
-              <Search size={23} strokeWidth={2} />
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileSearchOpen((prev) => !prev);
+              setMobileMenuOpen(false);
+            }}
+            aria-label="Search code"
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center transition ${
+              mobileSearchOpen ? "text-[#38BDF8]" : "text-white hover:text-[#38BDF8]"
+            }`}
+          >
+            <Search size={20} strokeWidth={2} />
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setLocale(locale === "ru" ? "en" : "ru")}
-              aria-label={t.language}
-              className="inline-flex h-9 w-9 items-center justify-center transition hover:opacity-85"
-            >
-              <GlobeBadgeIcon lang={locale} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "ru" ? "en" : "ru")}
+            aria-label={t.language}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center transition hover:opacity-85"
+          >
+            <GlobeBadgeIcon lang={locale} />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label="Toggle sound"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-white transition hover:text-[#38BDF8]"
+          >
+            {mounted && !soundEnabled ? <VolumeX size={20} strokeWidth={2} /> : <Volume2 size={20} strokeWidth={2} />}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={mounted && theme === "dark" ? t.themeToLight : t.themeToDark}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-white transition hover:text-[#38BDF8]"
+          >
+            {mounted && theme === "dark" ? <Sun size={20} strokeWidth={2} /> : <Moon size={20} strokeWidth={2} />}
+          </button>
         </div>
 
-        {/* Мобильная кнопка создания события под логотипом */}
+        {/* Мобильная кнопка создания события */}
         <div className="md:hidden">
           <Link
             href="/create"
@@ -144,7 +158,6 @@ export function Header() {
             + {t.create}
           </Link>
         </div>
-
         {/* Десктопная верхняя строка (md и шире) */}
         <div className="hidden md:flex md:items-center md:justify-between md:gap-3">
           <Link href="/">
@@ -184,6 +197,7 @@ export function Header() {
             </button>
           </div>
         </div>
+
         {/* Десктопная нижняя строка навигации */}
         <div className="hidden md:flex md:items-center md:justify-between md:gap-3">
           <nav className="flex flex-wrap items-center gap-2">
@@ -248,51 +262,25 @@ export function Header() {
 
         {/* Выпадающее бургер-меню для мобильных устройств */}
         {mobileMenuOpen ? (
-          <div className="flex flex-col gap-3 border-t border-line/60 pt-3 md:hidden">
-            <nav className="flex flex-col gap-2">
-              {links.map((link) => {
-                const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-11 items-center rounded-xl border px-4 text-sm font-medium transition ${
-                      active
-                        ? "border-fill bg-fill text-fill-fg shadow-sm"
-                        : "border-line bg-card text-fg hover:border-silver"
-                    }`}
-                  >
-                    {t[link.key]}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="text-xs uppercase tracking-[0.14em] text-silver">
-                {locale === "en" ? "Sound & Theme" : "Звук и тема"}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleSound}
-                  aria-label="Toggle sound"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-fg transition hover:border-silver"
+          <nav className="flex flex-col gap-2 border-t border-line/60 pt-3 md:hidden">
+            {links.map((link) => {
+              const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex min-h-11 items-center rounded-xl border px-4 text-sm font-medium transition ${
+                    active
+                      ? "border-fill bg-fill text-fill-fg shadow-sm"
+                      : "border-line bg-card text-fg hover:border-silver"
+                  }`}
                 >
-                  {mounted && !soundEnabled ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={mounted && theme === "dark" ? t.themeToLight : t.themeToDark}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-fg transition hover:border-silver"
-                >
-                  {mounted && theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-                </button>
-              </div>
-            </div>
-          </div>
+                  {t[link.key]}
+                </Link>
+              );
+            })}
+          </nav>
         ) : null}
       </div>
     </header>
