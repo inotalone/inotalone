@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { EventScreen } from "@/components/event-screen";
+import { SunLoader } from "@/components/sun-loader";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -62,5 +64,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventPage({ params }: Props) {
   const { id } = await params;
-  return <EventScreen id={id} />;
+  return (
+    <Suspense fallback={<SunLoader />}>
+      <EventScreen id={id} />
+    </Suspense>
+  );
 }
