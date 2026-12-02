@@ -466,7 +466,7 @@ export function EventScreen({ id }: { id: string }) {
                     ? "Your participation card (1080×1920) — save and share on social media to mark your presence"
                     : "Карточка вашего участия (1080×1920) — сохраните и разместите в соцсетях, если хотите поделиться своим присутствием"}
                 </p>
-                <div className="h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
+                <div className="mx-auto h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
                   <div className="origin-top-left scale-[0.2222]">
                     <StoryCard
                       ref={cardRef}
