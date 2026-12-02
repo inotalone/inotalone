@@ -319,17 +319,17 @@ export function EventScreen({ id }: { id: string }) {
               <p
                 className={`mt-3 text-xs leading-relaxed transition-opacity sm:text-sm ${
                   now !== null && new Date(event.starts_at).getTime() - now <= 60000 && new Date(event.starts_at).getTime() - now > 0
-                    ? "animate-pulse text-[#6366F1]"
-                    : "text-[#6366F1]"
+                    ? "animate-pulse"
+                    : ""
                 }`}
               >
-                <span className="mr-1 font-bold text-fg dark:text-white">
+                <span className="mr-1 font-bold text-fg">
                   {locale === "ru" ? "Внимание:" : "Attention:"}
                 </span>
-                <span style={{ color: "#6366F1" }}>
+                <span className="text-[#6366F1]">
                   {locale === "en"
-                    ? " once the countdown ends, a 15-second window will open—get ready in advance to tap the button and seal your presence."
-                    : " по окончании обратного отсчёта откроется окно с 15-секундным интервалом — приготовьтесь заранее нажать на кнопку, чтобы зафиксировать своё присутствие."}
+                    ? "once the countdown ends, a 15-second window will open—get ready in advance to tap the button and seal your presence."
+                    : "по окончании обратного отсчёта откроется окно с 15-секундным интервалом — приготовьтесь заранее нажать на кнопку, чтобы зафиксировать своё присутствие."}
                 </span>
               </p>
 
@@ -431,25 +431,27 @@ export function EventScreen({ id }: { id: string }) {
                   <p className="mt-2 text-sm text-silver">{t.hashWait}</p>
                 )}
               </div>
-              <div className="flex flex-col items-center">
-                <p className="mb-3 w-full text-sm text-silver">
+              <div className="w-full">
+                <p className="mb-3 text-sm text-silver">
                   {locale === "en"
                     ? "Your participation card (1080×1920) — save and share on social media to mark your presence"
                     : "Карточка вашего участия (1080×1920) — сохраните и разместите в соцсетях, если хотите поделиться своим присутствием"}
                 </p>
-                <div className="h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
-                  <div className="origin-top-left scale-[0.2222]">
-                    <StoryCard
-                      ref={cardRef}
-                      slogan={t.slogan}
-                      kicker={t.square}
-                      title={event.title}
-                      when={formatWhen(event.starts_at, locale)}
-                      count={event.participation_count}
-                      phrase={phrase}
-                      hash={hash ?? ""}
-                      url={url}
-                    />
+                <div className="flex w-full justify-center">
+                  <div className="relative h-[426px] w-[240px] shrink-0 overflow-hidden rounded-xl border border-line shadow-lg">
+                    <div className="origin-top-left scale-[0.2222]">
+                      <StoryCard
+                        ref={cardRef}
+                        slogan={t.slogan}
+                        kicker={t.square}
+                        title={event.title}
+                        when={formatWhen(event.starts_at, locale)}
+                        count={event.participation_count}
+                        phrase={phrase}
+                        hash={hash ?? ""}
+                        url={url}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

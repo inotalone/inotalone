@@ -183,7 +183,7 @@ export function HomeScreen() {
     
           {!load ? <SunLoader locale={locale} /> : null}
     
-          {/* 2. Главное событие дня — сразу вторым блоком и на ПК, и на мобильном */}
+          {/* 2. Главное событие дня */}
           {featured && featuredVisible ? (
             <section className="card-rim rounded-2xl border border-line bg-card p-4 sm:p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-silver">{t.featured}</p>
@@ -201,17 +201,17 @@ export function HomeScreen() {
                     <p
                       className={`mt-3 text-xs leading-relaxed transition-opacity sm:text-sm ${
                         now !== null && new Date(featured.starts_at).getTime() - now <= 60000 && new Date(featured.starts_at).getTime() - now > 0
-                          ? "animate-pulse text-[#6366F1]"
-                          : "text-[#6366F1]"
+                          ? "animate-pulse"
+                          : ""
                       }`}
                     >
-                      <span className="mr-1 font-bold text-fg dark:text-white">
+                      <span className="mr-1 font-bold text-fg">
                         {locale === "ru" ? "Внимание:" : "Attention:"}
                       </span>
-                      <span style={{ color: "#6366F1" }}>
+                      <span className="text-[#6366F1]">
                         {locale === "en"
-                          ? " once the countdown ends, a 15-second window will open—get ready in advance to tap the button and seal your presence."
-                          : " по окончании обратного отсчёта откроется окно с 15-секундным интервалом — приготовьтесь заранее нажать на кнопку, чтобы зафиксировать своё присутствие."}
+                          ? "once the countdown ends, a 15-second window will open—get ready in advance to tap the button and seal your presence."
+                          : "по окончании обратного отсчёта откроется окно с 15-секундным интервалом — приготовьтесь заранее нажать на кнопку, чтобы зафиксировать своё присутствие."}
                       </span>
                     </p>
                   </>
