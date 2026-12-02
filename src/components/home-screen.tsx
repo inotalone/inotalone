@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Countdown } from "@/components/countdown";
 import { EventCard } from "@/components/event-card";
 import { useI18n } from "@/components/providers";
+import { SunLoader } from "@/components/sun-loader";
 import { useNow } from "@/components/use-now";
 import { loadEvents } from "@/lib/data";
 import { formatWhen } from "@/lib/format";
@@ -118,7 +119,6 @@ export function HomeScreen() {
       : "Независимый открытый инструмент сопричастности. Создайте собственное событие, чтобы зафиксировать реальный консенсус...";
       return (
         <div className="flex flex-col gap-4 sm:gap-6">
-          {/* 1. Вводный блок: свёрнут на мобильных с кнопкой «Развернуть», полный на ПК */}
           <section className="card-rim rounded-2xl border border-line bg-card px-4 py-3 text-xs leading-relaxed text-silver sm:text-sm">
             <div className="sm:hidden">
               {!introOpen ? (
@@ -164,9 +164,8 @@ export function HomeScreen() {
             </div>
           </section>
     
-          {!load ? <p className="text-silver">{t.loading}</p> : null}
+          {!load ? <SunLoader locale={locale} /> : null}
     
-          {/* 2. Главное событие дня */}
           {featured && featuredVisible ? (
             <section className="card-rim rounded-2xl border border-line bg-card p-4 sm:p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-silver">{t.featured}</p>
@@ -218,7 +217,6 @@ export function HomeScreen() {
             </section>
           ) : null}
     
-          {/* 3. Два компактных счётчика строго рядом под Главным событием дня */}
           <section className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5 sm:px-4 sm:py-3">
               <div className="min-w-0 pr-1">
@@ -235,7 +233,6 @@ export function HomeScreen() {
               <p className="shrink-0 text-xl font-bold tabular-nums sm:text-3xl">{load ? people : "—"}</p>
             </article>
           </section>
-      {/* 4. Предстоящие события: заголовок -> поиск -> свайп-слайдер */}
       <section className="flex flex-col gap-4">
         {statusFilter !== "past" ? (
           <div className="flex items-center justify-between gap-2">
@@ -329,7 +326,6 @@ export function HomeScreen() {
         ) : null}
       </section>
 
-      {/* 5. Минувшие события — свёрнутая гармошка по умолчанию */}
       {load && past.length > 0 ? (
         <section className="mt-1 border-t border-line/60 pt-4 sm:mt-2 sm:pt-6">
           <button
