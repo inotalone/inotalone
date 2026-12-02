@@ -181,27 +181,9 @@ export function HomeScreen() {
             </div>
           </section>
     
-          {/* Десктопная версия счётчиков: друг над другом перед Главным событием дня */}
-          <section className="hidden md:grid md:grid-cols-1 md:gap-3">
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-silver">{t.totalEvents}</p>
-                <p className="text-xs text-silver/70">{t.liveCount}</p>
-              </div>
-              <p className="text-2xl font-bold tabular-nums sm:text-3xl">{load ? events.length : "—"}</p>
-            </article>
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-silver">{t.totalPeople}</p>
-                <p className="text-xs text-silver/70">{t.liveCount}</p>
-              </div>
-              <p className="text-2xl font-bold tabular-nums sm:text-3xl">{load ? people : "—"}</p>
-            </article>
-          </section>
-    
           {!load ? <SunLoader locale={locale} /> : null}
     
-          {/* 2. Главное событие дня */}
+          {/* 2. Главное событие дня — сразу вторым блоком и на ПК, и на мобильном */}
           {featured && featuredVisible ? (
             <section className="card-rim rounded-2xl border border-line bg-card p-4 sm:p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-silver">{t.featured}</p>
@@ -253,21 +235,21 @@ export function HomeScreen() {
             </section>
           ) : null}
     
-          {/* 3. Мобильная версия счётчиков: строго рядом в 2 колонки под Главным событием дня */}
-          <section className="grid grid-cols-2 gap-2.5 md:hidden">
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5">
+          {/* 3. Два счётчика рядом друг с другом (grid-cols-2) под Главным событием дня на всех экранах */}
+          <section className="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5 sm:px-5 sm:py-4">
               <div className="min-w-0 pr-1">
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver">{t.totalEvents}</p>
-                <p className="truncate text-[11px] text-silver/70">{t.liveCount}</p>
+                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver sm:text-xs">{t.totalEvents}</p>
+                <p className="truncate text-[11px] text-silver/70 sm:text-xs">{t.liveCount}</p>
               </div>
-              <p className="shrink-0 text-xl font-bold tabular-nums">{load ? events.length : "—"}</p>
+              <p className="shrink-0 text-xl font-bold tabular-nums sm:text-3xl">{load ? events.length : "—"}</p>
             </article>
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5">
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5 sm:px-5 sm:py-4">
               <div className="min-w-0 pr-1">
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver">{t.totalPeople}</p>
-                <p className="truncate text-[11px] text-silver/70">{t.liveCount}</p>
+                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver sm:text-xs">{t.totalPeople}</p>
+                <p className="truncate text-[11px] text-silver/70 sm:text-xs">{t.liveCount}</p>
               </div>
-              <p className="shrink-0 text-xl font-bold tabular-nums">{load ? people : "—"}</p>
+              <p className="shrink-0 text-xl font-bold tabular-nums sm:text-3xl">{load ? people : "—"}</p>
             </article>
           </section>
       {/* 4. Предстоящие события: СНАЧАЛА заголовок + палец + карточки, ПОТОМ поиск и фильтры */}
