@@ -1,248 +1,324 @@
-export const ru = {
-  slogan: "Сила единства",
-  square: "INOTALONE",
-  home: "Главная",
-  about: "О проекте и Roadmap",
-  rules: "Правила",
-  create: "Создать событие",
-  homeIntro:
-    "Независимый открытый инструмент сопричастности. Создайте собственное событие, чтобы зафиксировать реальный консенсус, или выберите событие в ленте, нажмите «Я здесь» в назначенный 15-секундный интервал и в одну секунду убедитесь, что вы не одни.",
-  language: "Язык",
-  themeToLight: "Светлая тема",
-  themeToDark: "Тёмная тема",
-  loading: "Загрузка платформы...",
-  liveCount: "Живой счётчик",
-  totalEvents: "Событий",
-  totalPeople: "Участников",
-  featured: "Главное событие дня",
-  ready: "готовы",
-  signalBuilding: "сигнал растёт",
-  privacyAndDisplay: "Параметры видимости и интриги",
-  unlistedLabel: "Скрыть из общего каталога (вход по коду или ссылке)",
-  hideCountLabel: "Скрыть точный счётчик до момента X (сигнал набирает силу)",
-  enterCodePlaceholder: "Код (#4819)",
-  openEvent: "Открыть событие",
-  search: "Поиск по заголовку и описанию",
-  sort: "Сортировка",
-  sortTime: "По времени начала",
-  sortPeople: "По количеству участников",
-  upcoming: "Другие предстоящие события",
-  emptyUpcoming: "Пока нет других предстоящих событий.",
-  noMatch: "Ничего не нашлось. Попробуйте другую формулировку.",
-  demoOffline:
-    "База сейчас недоступна. На площади демо-события, а новые сохраняются в этом браузере. Когда выполните supabase/schema.sql, события пойдут в Supabase.",
-  demoEmpty:
-    "База ещё пустая, поэтому здесь демо-события. Откройте Supabase SQL Editor и выполните файл supabase/schema.sql.",
-  days: "Дни",
-  hours: "Часы",
-  minutes: "Минуты",
-  seconds: "Секунды",
-  langRu: "RU",
-  langEn: "EN",
-  langGlobal: "Global",
-  liveNow: "Сейчас",
-  windowClosed: "Окно закрыто",
-  localBadge: "в этом браузере",
-  createTitle: "Новое событие",
-  createLead: "Назовите момент, выберите пятиминутный слот и поделитесь ссылкой. В то же время могут идти и другие события.",
-  fieldTitle: "Заголовок",
-  fieldPreview: "Краткое превью",
-  fieldDescription: "Полное описание",
-  fieldLanguage: "Язык события",
-  fieldDate: "Дата",
-  fieldHour: "Час",
-  fieldMinute: "Минуты",
-  timeHint: "Время в вашем часовом поясе. Слот кратен пяти минутам: 20:00, 20:05, 20:10.",
-  titlePlaceholder: "Тишина на одну секунду",
-  previewPlaceholder: "Одно предложение, которое увидят в карточке.",
-  descriptionPlaceholder: "Зачем собираться, что сделать в момент X, что люди увидят после.",
-  agree: "Я принимаю Правила платформы и понимаю, что площадь не для насилия, мошенничества и призывов к свержению власти.",
-  submit: "Создать событие",
-  submitting: "Создаём…",
-  needFuture: "Выберите время в будущем.",
-  createFail: "Не получилось создать событие. Попробуйте ещё раз.",
-  savedLocally: "База не ответила. Событие сохранено в этом браузере, ссылка уже работает на этом устройстве.",
-  createdTitle: "Событие готово",
-  copyLink: "Копировать ссылку",
-  copied: "Скопировано",
-  downloadQr: "Скачать QR (PNG)",
-  close: "Закрыть",
-  backHome: "На главную",
-  missing: "Такого события нет. Ссылка могла устареть, или оно ещё не попало в базу.",
-  when: "Начало",
-  description: "Описание",
-  share: "Ссылка и QR",
-  countMeIn: "Я в деле",
-  counting: "Считаем…",
-  youAreIn: "Вы в деле. Это устройство уже учтено.",
-  intentFail: "Не удалось отметить готовность. Проверьте соединение и попробуйте снова.",
-  addCalendar: "Добавить в календарь (.ics)",
-  hereNow: "Сейчас здесь",
-  iAmHere: "Я ЗДЕСЬ",
-  presenceFail: "Окно не приняло нажатие. Оно длится 15 секунд и одно устройство считается один раз.",
-  notAlone: "Я не один.",
-  withYou: "с тобой",
-  hashLabel: "SHA-256 итога",
-  hashWait: "Печать появится, когда окно закроется.",
-  downloadCard: "Скачать карточку для сторис",
-  downloading: "Собираем карточку…",
-  cardFail: "Не удалось собрать PNG. Разрешите загрузку файлов и попробуйте снова.",
-  cardPreview: "Превью карточки 1080×1080",
-  createYours: "Создать своё событие",
-  support: "Поддержать проект",
-  report: "Пожаловаться",
-  reportTitle: "Жалоба на событие",
-  reportReason: "Причина",
-  reportDetails: "Подробности, если нужно",
-  reportSend: "Отправить жалобу",
-  reportSending: "Отправляем…",
-  reportSent: "Жалоба отправлена.",
-  reportLocal: "Жалоба отмечена на этом устройстве. База сейчас недоступна, поэтому модератор её не увидит.",
-  reportFail: "Не удалось отправить жалобу.",
-  reasonSpam: "Спам",
-  reasonViolence: "Насилие или угрозы",
-  reasonFraud: "Мошенничество",
-  reasonOther: "Другое",
-  copyHash: "Копировать хэш",
-  aboutTitle: "О проекте и Roadmap",
-  manifestoTitle: "Манифест платформы INOTALONE",
-  howTitle: "Как это работает",
-  forCreators: "Создателю",
-  forPeople: "Участнику",
-  faqTitle: "Частые вопросы (FAQ)",
-  roadmapTitle: "Roadmap",
-  donateTitle: "Поддержать проект",
-  donateLead: "INOTALONE — это независимая частная инициатива, за которой не стоит ни корпорация, ни государство. Мы создали этот инструмент, чтобы дать каждому возможность объединить единомышленников вокруг вопроса, где легко почувствовать себя в одиночестве, и ощутить сопричастность с тысячами людей. Базовая платформа всегда останется бесплатной, но сейчас мы активно развиваемся — вы можете поддержать проект разовым донатом или стать постоянным патроном, чтобы платформа жила и помогала людям знать: они не одиноки.",
-  donateNote:
-    "Донат — это добровольный дар, а не билет и не место в счётчике. Перед отправкой сверьте адрес. Мы не можем отменить криптоперевод.",
-  walletMissing: "Адрес ещё не вписан. Добавьте его в src/config/donations.ts.",
-  copyAddress: "Копировать адрес",
-  versionNow: "Сейчас",
-  versionSoon: "Скоро",
-  versionLater: "Дальше",
-  termsTitle: "Правила и приватность",
-  termsUpdated: "Редакция от 30 ноября 2026",
-  footerNote: "Мирное присутствие. Без имён. Без ленты.",
-  paragraphs: [
-    "В современном мире, где каждый человек постоянно на виду и на связи, возникает глубокий парадокс: по многим по-настоящему важным для себя вопросам мы всё равно не можем быть уверены, что не остались в одиночестве. Главная миссия платформы INOTALONE — решить эту проблему изоляции и страха оказаться в меньшинстве. Мы создали пространство, где каждый может инициировать событие и в одну секунду убедиться: рядом есть живые люди, которые разделяют ваши взгляды, мысли, боль или радость прямо сейчас. Это не соцсеть, не лента бесконечных комментариев и не площадка для алгоритмов — это общая точка во времени, которая даёт честное чувство сопричастности.",
-    "Краеугольный принцип INOTALONE — абсолютная неприкосновенность цифр. Ни при каких обстоятельствах нельзя повлиять на результат, подкрутить счётчик или переписать итог задним числом: сама архитектура платформы физически не предусматривает ручного вмешательства в статистику. Нам не важно, кто именно нажал кнопку — нам важно только то, сколько нас.",
-    "Событие здесь — это не физическая встреча на улице, а синхронная цифровая реакция на идею, утверждение или жест. Создавать событие могут:\n• Авторы, музыканты и художники — чтобы превратить выход альбома, клипа или онлайн-выставки в живой совместный эфир с аудиторией.\n• Сообщества, стримеры и субкультуры — чтобы занять знаковый временной слот (например, символический час вроде 4:20, 11:11 или точную минуту важного исторического и культурного события), позвать своих людей и вспыхнуть единой волной: «Смотрите, нас здесь прямо сейчас 50 000 человек, и мы отметили этот момент вместе».\n• Бренды, инициативы и каждый человек — чтобы безопасно проверить реальный отклик на любую мысль или громкое заявление. Например, когда какой-то производитель громко заявляет, что «наш продукт любят абсолютно все», вы можете создать событие и поставить честный встречный вопрос — и все, кто с этим не согласен, в одну секунду нажмут кнопку, показав реальный масштаб альтернативного мнения. Мы не претендуем на статус официальной экспертизы, но даём живой, честный и независимый инструмент-детектор, чтобы в реальном времени увидеть настоящий консенсус.",
-    "Платформа открыта для мирного присутствия. Она не координирует насилие, не собирает досье и не принадлежит партии или государству. Сейчас она живёт на донатах.",
-  ],
-  creatorSteps: [
-    {
-      title: "1. Создайте событие и задайте срок (Час X)",
-      text: "Сформулируйте любой вопрос, утверждение или культурный повод и выберите точное время в будущем — дедлайн, к которому вы планируете собрать людей. Вы сами определяете комфортный горизонт (через час, завтра вечером или через месяц), чтобы успеть рассказать о событии миру. Это может быть что угодно: от проверки отклика на личную мысль («Я считаю, что...» — чтобы увидеть, сколько людей с вами согласны) до анонса нового альбома, выставки или минуты солидарности.",
-    },
-    {
-      title: "2. Поделитесь событием и соберите комьюнити",
-      text: "После создания события используйте встроенный инструмент «Поделиться» (прямую ссылку, QR-код или короткий 4-значный код комнаты), чтобы распространить информацию в своих соцсетях, каналах и чатах. За отведённый до Часа X срок вы объединяете вокруг темы живое комьюнити — каждый, кто разделяет идею, заходит в один клик без регистрации, нажимает «Я в деле» и ставит анонимное напоминание.",
-    },
-    {
-      title: "3. Зафиксируйте реакцию в Час X",
-      text: "Ровно в назначенную секунду выбранный вами временной слот открывает общее 15-секундное окно. От участников не требуется регистрация или личные данные — в едином порыве люди нажимают одну кнопку «Я здесь», подтверждая своё присутствие в моменте и поддержку вашей идеи. Помните: «событие» здесь — это синхронная цифровая реакция на мысль или жест, который вы инициировали.",
-    },
-    {
-      title: "4. Получите неизменяемый отпечаток (SHA-256)",
-      text: "После закрытия окна платформа упаковывает итоговое число участников и время волны в криптографический хэш SHA-256. Вы полностью сохраняете анонимность, но если сами захотите показать друзьям или подписчикам свою причастность к заметному событию, у вас под рукой есть готовый инструмент — карточка с хэшем и порядковым номером.",
-    },
-  ],
-  peopleSteps: [
-    {
-      title: "1. Откройте событие по ссылке или коду",
-      text: "Перейдите по прямой ссылке или введите 4-значный код комнаты на главной странице. Никакой регистрации, почты и паролей — вы сразу видите суть вопроса, живой таймер до Часа X и число готовых участников.",
-    },
-    {
-      title: "2. Заявите о готовности кнопкой “Я в деле”",
-      text: "Нажмите «Я в деле», чтобы показать автору и другим людям, что вы планируете прийти в назначенную секунду. Одно устройство — один честный голос без сбора личных данных.",
-    },
-    {
-      title: "3. Поставьте анонимное напоминание",
-      text: "Чтобы не пропустить решающую секунду в суете дня, выберите удобное напоминание без почты и телефона: скачайте файл в календарь (.ics), включите пуш-уведомление в браузере или скопируйте нейтральную памятку себе.",
-    },
-    {
-      title: "4. Нажмите “Я здесь” в 15-секундное окно",
-      text: "Вернитесь к Часу X: как только загорится кнопка «Я здесь», у вас будет ровно 15 секунд, чтобы нажать её вместе со всеми, зафиксировать свой импульс и получить личную карточку «Я не один».",
-    },
-  ],
-  faq: [
-    {
-      q: "Вы собираете персональные данные? Нужна ли регистрация?",
-      a: "Нет. Никакой регистрации, почты, телефонов или имён не требуется. Вы можете абсолютно анонимно как создать событие, так и поучаствовать в нём вне зависимости от темы, без малейшей угрозы для вашей безопасности (опция добровольно обозначить себя появится только в будущей коммерческой версии «Плюс» для брендов и авторов). Архитектура платформы прозрачна и проверяема (исходный код открыт для аудита) — в системе физически нет баз профилей. По своей сути INOTALONE — это анонимный инструмент-детектор, честно показывающий, по какому вопросу и среди какого количества людей существует живой консенсус.",
-    },
-    {
-      q: "Как это работает на практике и зачем это нужно?",
-      a: "По сути это живой индикатор-детектор, который позволяет по любому вопросу, наболевшей теме или культурному поводу увидеть, сколько людей готовы единовременно подтвердить согласие с вашей идеей. Создатель занимает временной слот, делится ссылкой, QR-кодом или 4-значным кодом, а в Час X открывается 15-секундное окно для единовременного нажатия «Я здесь». (Если опоздать в 15-секундное окно, кнопка закроется, чтобы сохранить честность волны, но итоговый результат останется открытым для просмотра).",
-    },
-    {
-      q: "Можно ли занимать один и тот же слот по времени?",
-      a: "Да, без проблем. В одну и ту же минуту может параллельно проходить хоть десять, хоть сотня или тысяча разных событий на разные темы — они никак не мешают друг другу и не конкурируют за экран. Единственное ограничение — нельзя дублировать абсолютно идентичное событие на одно и то же время, чтобы не дробить участников одной волны.",
-    },
-    {
-      q: "Что такое хэш?",
-      a: "Это SHA-256 от идентификатора события, времени старта в UTC и итогового числа нажавших «Я здесь». Печать результата, а не запись в блокчейне. Публичная фиксация запланирована в v1.0.",
-    },
-    {
-      q: "Кто следит за содержанием?",
-      a: "На каждом событии есть кнопка «Пожаловаться». Насилие, терроризм, мошенничество и призывы к свержению власти запрещены.",
-    },
-    {
-      q: "Донат — это билет?",
-      a: "Нет. Донаты держат проект включённым. Они не покупают место в счётчике и не меняют итог.",
-    },
-  ],
-  roadmap: [
-    {
-      version: "v0.1",
-      status: "now" as const,
-      title: "Базовый функционал (Работает сейчас и навсегда бесплатен)",
-      text: "Это фундамент платформы и наша нерушимая декларация: любой человек может абсолютно анонимно создать событие, анонимно в нём поучаствовать и зафиксировать своё присутствие в момент X. Эта база уже работает и навсегда останется свободной без регистрации, оплаты и обязательных донатов.",
-    },
-    {
-      version: "v0.2",
-      status: "soon" as const,
-      title: "Пакет “Плюс” (Инструменты для брендов, авторов и кампаний)",
-      text: "Помимо бесплатной анонимной базы появятся коммерческие опции для брендов, артистов, медиа и всех, кто запускает вовлекающие кампании: возможность оформить страницу события под свой стиль (фирменный баннер, визуальные акценты, прямая ссылка), расширить охват на витрине и проводить наглядные замеры живого отклика аудитории.",
-    },
-    {
-      version: "v1.0",
-      status: "later" as const,
-      title: "Блокчейн-сертификаты участия и открытый API",
-      text: "Внедрение блокчейн-инструментов для вечной фиксации результатов событий. Каждый участник при желании сможет сгенерировать цифровой сертификат участия (NFT / памятный токен) как неоспоримое доказательство причастности к событию. Параллельно откроется API и встраиваемые виджеты для медиа, стримеров и сайтов.",
-    },
-  ],
-  terms: [
-    {
-      title: "Что это за место",
-      text: "INOTALONE — платформа пользовательского контента. Мы даём инструмент, люди публикуют события. Платформа не организатор вашей встречи, не редакция и не партия.",
-    },
-    {
-      title: "Приватность",
-      text: "Мы не просим аккаунт и не собираем имена, телефоны, точную геолокацию и контакты. Случайный идентификатор устройства остаётся в браузере и нужен только против повторного нажатия. Не пишите персональные данные в тексте события.",
-    },
-    {
-      title: "Запрещено",
-      text: "Нельзя использовать проект для насилия, угроз, терроризма, мошенничества, незаконных товаров, сексуального контента с участием несовершеннолетних и призывов к свержению власти. Мирное присутствие уместно. Инструкции, как причинить вред, — нет.",
-    },
-    {
-      title: "Жалобы",
-      text: "У каждого события есть кнопка «Пожаловаться». Мы храним идентификатор события, причину и тот же случайный идентификатор устройства. Событие, которое нарушает правила, может быть скрыто. Мгновенный разбор каждой жалобы не обещаем.",
-    },
-    {
-      title: "Донаты",
-      text: "Донаты — добровольные дары, чтобы проект оставался онлайн. Это не покупка результата, голоса или привилегии в счётчике. Сверьте адрес кошелька на странице перед отправкой. Отменить криптоперевод мы не можем.",
-    },
-    {
-      title: "Без гарантий",
-      text: "Платформа работает как есть. Часы могут разойтись, сеть может не успеть, и итог равен только тем нажатиям, которые дошли до сервера за эти 15 секунд. Хэш описывает записанный результат. Это не юридический сертификат.",
-    },
-    {
-      title: "Изменения",
-      text: "Правила могут обновляться вместе с развитием проекта. Дата на этой странице — текущая редакция. Создавая событие или присоединяясь к нему, вы принимаете эти правила.",
-    },
-  ],
+createLead: "Name the moment, pick a five-minute slot, and share the link. Other events may run at the same time.",
+fieldTitle: "Title",
+fieldPreview: "Short preview",
+fieldDescription: "Full description",
+fieldLanguage: "Event language",
+fieldDate: "Date",
+fieldHour: "Hour",
+fieldMinute: "Minute",
+timeHint: "Time in your timezone. Slots step by five minutes: 20:00, 20:05, 20:10.",
+titlePlaceholder: "A minute we share",
+previewPlaceholder: "One sentence people will see on the card.",
+descriptionPlaceholder: "Why gather, what to do at moment X, and what people will see after.",
+agree: "I accept the platform Rules. The square is not for violence, fraud, or calls to overthrow a government.",
+submit: "Create event",
+submitting: "Creating…",
+needFuture: "Choose a time in the future.",
+createFail: "The event could not be created. Try again.",
+savedLocally: "The database did not answer. This event is saved in this browser, and the link already works on this device.",
+createdTitle: "The event is ready",
+copyLink: "Copy link",
+copied: "Copied",
+downloadQr: "Download QR (PNG)",
+close: "Close",
+backHome: "Back home",
+missing: "This event is not here. The link may be old, or it has not reached the database yet.",
+when: "Starts",
+description: "Description",
+share: "Link and QR",
+countMeIn: "Count me in",
+counting: "Counting…",
+youAreIn: "You are in. This device is already counted.",
+intentFail: "Could not save your readiness. Check the connection and try again.",
+addCalendar: "Add to calendar (.ics)",
+hereNow: "Here right now",
+iAmHere: "I AM HERE",
+presenceFail: "The window did not accept the press. It stays open for 15 seconds, and one device counts once.",
+notAlone: "I am not alone.",
+withYou: "with you",
+hashLabel: "SHA-256 of the outcome",
+hashWait: "The seal appears when the window closes.",
+downloadCard: "Download story card",
+downloading: "Building the card…",
+cardFail: "Could not build the PNG. Allow downloads and try again.",
+cardPreview: "Story card preview, 1080×1080",
+createYours: "Create your event",
+support: "Support the project",
+report: "Report",
+reportTitle: "Report this event",
+reportReason: "Reason",
+reportDetails: "Details, if you want",
+reportSend: "Send report",
+reportSending: "Sending…",
+reportSent: "Report sent.",
+reportLocal: "The report is noted on this device. The database is unreachable, so a moderator will not see it.",
+reportFail: "Could not send the report.",
+reasonSpam: "Spam",
+reasonViolence: "Violence or threats",
+reasonFraud: "Fraud",
+reasonOther: "Other",
+copyHash: "Copy hash",
+aboutTitle: "About & Roadmap",
+manifestoTitle: "Manifesto of the digital square",
+howTitle: "How it works",
+forCreators: "For the creator",
+forPeople: "For someone joining",
+faqTitle: "Short FAQ",
+roadmapTitle: "Roadmap",
+donateTitle: "Support the project",
+donateLead: "The project lives on donations.",
+donateNote:
+  "A donation is a voluntary gift, not a ticket and not a place in the count. Check the address before you send. We cannot reverse a crypto transfer.",
+walletMissing: "No address yet. Add it in src/config/donations.ts.",
+copyAddress: "Copy address",
+versionNow: "Now",
+versionSoon: "Soon",
+versionLater: "Later",
+termsTitle: "Rules and privacy",
+termsUpdated: "Updated 30 November 2026",
+footerNote: "Peaceful presence. No names. No feed.",
+paragraphs: [
+  "Digital Square is a place where people show up in the same second. Not a feed, not a chat, not a stage for an algorithm. A shared point in time.",
+  "For example, when a brand or manufacturer loudly claims that “everyone loves our product”, you can create an event and post an honest counter-question — and everyone who disagrees will press the button in one second, revealing the real scale of an alternative opinion. We do not claim official expertise, but we give people a live, honest, and independent tool to see true feedback in real time.",
+  "You do not leave a name. You press Count me in, come back at moment X, and within 15 seconds mark I am here. The square answers with a number. That is enough to say: I am not alone.",
+  "The square is for peaceful presence. It does not coordinate violence, it does not build dossiers, and it does not belong to a party, a brand, or a state. Right now it lives on donations.",
+],
+creatorSteps: [
+  {
+    title: "Name the moment",
+    text: "A title, a short preview, the full note, and a slot on a five-minute grid. Other events may share that same minute.",
+  },
+  {
+    title: "Share the way in",
+    text: "The link and the QR code open the event with no account. People mark readiness with Count me in.",
+  },
+  {
+    title: "Wait for moment X",
+    text: "For 15 seconds the button burns as I AM HERE. The live count updates as presses arrive.",
+  },
+  {
+    title: "Keep the seal",
+    text: "The square freezes the number and a SHA-256 fingerprint of the outcome. Carry it as a story card.",
+  },
+],
+peopleSteps: [
+  {
+    title: "Open the link",
+    text: "No sign-up. The event is the timer, the note, and the number of people who are ready.",
+  },
+  {
+    title: "Press Count me in",
+    text: "One device, one press. That is how the host sees who plans to show up.",
+  },
+  {
+    title: "Put the minute on your calendar",
+    text: "The .ics file downloads in the browser and reminds you 10 minutes ahead.",
+  },
+  {
+    title: "Come back at moment X",
+    text: "While the window is open, press I AM HERE. Then the square tells you how many people are with you.",
+  },
+],
+faq: [
+  {
+    q: "Why is this needed and can we verify other people's claims?",
+    a: "For example, when a brand or manufacturer loudly claims that “everyone loves our product”, you can create an event and post an honest counter-question — and everyone who disagrees will press the button in one second, revealing the real scale of an alternative opinion. We do not claim official expertise, but we give people a live, honest, and independent tool to see true feedback in real time.",
+  },
+  {
+    q: "Can several events happen at once?",
+    a: "Yes. The square is wide. One five-minute slot can hold as many gatherings as people create.",
+  },
+  {
+    q: "What is the hash?",
+    a: "SHA-256 of the event id, the UTC start time, and the final number of people who pressed I am here. A seal of the outcome, not a blockchain record. Public anchoring is planned for v1.0.",
+  },
+  {
+    q: "What if I miss the 15 seconds?",
+    a: "The window closes. Count me in stays as readiness. The final number includes only people who pressed I am here in time.",
+  },
+  {
+    q: "Who moderates?",
+    a: "Every event has a Report button. Violence, terrorism, fraud, and calls to overthrow a government are forbidden.",
+  },
+  {
+    q: "Is a donation a ticket?",
+    a: "No. Donations keep the square online. They do not buy a place in the count and they do not change the outcome.",
+  },
+],
+roadmap: [
+  {
+    version: "v0.1",
+    status: "now" as const,
+    title: "Open square",
+    text: "Events, a timer, 15 seconds of presence, a story card, and a project that lives on donations.",
+  },
+  {
+    version: "v0.2",
+    status: "soon" as const,
+    title: "Plus pack",
+    text: "For authors and brands: banners and links on an event, clearly marked as paid dressing.",
+  },
+  {
+    version: "v1.0",
+    status: "later" as const,
+    title: "Seal and API",
+    text: "Anchor outcomes on a public blockchain and open a read API so anyone can verify a count.",
+  },
+],
+terms: [
+  {
+    title: "What this place is",
+    text: "INOTALONE is a space for user-generated events. We publish the tool. People publish the moments. The platform is not the organizer of your gathering, not a newsroom, and not a party.",
+  },
+  {
+    title: "Privacy",
+    text: "We do not ask for an account. We do not collect names, phone numbers, precise location, or contacts. A random device id stays in your browser so one device cannot be counted twice. Do not put personal data in an event text.",
+  },
+  {
+    title: "Forbidden",
+    text: "Do not use the square for violence, threats, terrorism, fraud, illegal goods, sexual content involving minors, or calls to overthrow a government. Peaceful presence is welcome. Instructions for harm are not.",
+  },
+  {
+    title: "Reports",
+    text: "Every event has a Report button. We store the event id, a reason, and the same random device id. An event that breaks these rules can be hidden. We do not promise to review every report instantly.",
+  },
+  {
+    title: "Donations",
+    text: "Donations are voluntary gifts that keep the project online. They are not a purchase of a result, a vote, or a privilege in the count. Check the wallet address on the page before you send. We cannot reverse a crypto transfer.",
+  },
+  {
+    title: "No warranty",
+    text: "The square is offered as it is. Clocks can drift, networks can fail, and a count is only the presses that reached the server in those 15 seconds. The hash describes the recorded outcome. It is not a legal certificate.",
+  },
+  {
+    title: "Changes",
+    text: "These rules can change as the square grows. The date on this page is the current version. Creating an event or joining one means you accept them.",
+  },
+],
 };
 
+export type Dictionary = typeof ru;
+
+const _englishMatchesRussian: Dictionary = en;
+void _englishMatchesRussian;  paragraphs: [
+  "В современном мире, где каждый человек постоянно на виду и на связи, возникает глубокий парадокс: по многим по-настоящему важным для себя вопросам мы всё равно не можем быть уверены, что есть те, кто разделяет с нами наши взгляды. Главная миссия платформы INOTALONE — решить эту проблему.",
+  "Мы создали пространство, где каждый может инициировать событие по любому волнующему его вопросу и в одно мгновение убедиться, что рядом есть те, кто разделяет его взгляды. Это не соцсеть, где ваша личность на виду, а возможность без раскрытия личных данных обозначить свою позицию и сопричастность — даже в тех деликатных вопросах, где человек по тем или иным причинам не хочет открывать своё имя. Это общая точка во времени, которая даёт честное чувство единства.",
+  "Краеугольный принцип INOTALONE — абсолютная неприкосновенность цифр. Нам не важно, кто именно нажал кнопку — нам важно только то, сколько нас. Событие здесь — это не физическая встреча в реальном мире, а синхронная цифровая реакция на идею, утверждение или жест.",
+  "Мы не претендуем на статус официальной экспертизы, но даём людям живой, честный и анонимный инструмент-детектор, чтобы в реальном времени увидеть настоящий консенсус. Платформа открыта для созидательного присутствия: она не координирует насилие, не собирает досье и не принадлежит корпорации или государству.",
+],
+creatorSteps: [
+  {
+    title: "Назовите момент",
+    text: "Заголовок, краткое превью, полное описание и слот на пятиминутной сетке. Одну минуту могут делить разные события.",
+  },
+  {
+    title: "Поделитесь входом",
+    text: "Ссылка, QR-код или 4-значный код открывают событие без аккаунта. Люди отмечают готовность кнопкой «Я в деле».",
+  },
+  {
+    title: "Дождитесь момента X",
+    text: "Ровно 15 секунд горит кнопка «Я ЗДЕСЬ». Живой счётчик обновляется по мере нажатий.",
+  },
+  {
+    title: "Сохраните печать",
+    text: "Система фиксирует итоговое число и SHA-256 отпечаток результата. Поделитесь вертикальной карточкой в соцсетях.",
+  },
+],
+peopleSteps: [
+  {
+    title: "Откройте ссылку",
+    text: "Никакой регистрации. На странице события — таймер, описание и число тех, кто уже готов.",
+  },
+  {
+    title: "Нажмите «Я в деле»",
+    text: "Одно устройство — одно нажатие. Так создатель видит, сколько людей собирается прийти.",
+  },
+  {
+    title: "Добавьте минуту в календарь",
+    text: "Файл .ics или Google Календарь напомнит о начале заранее, чтобы не пропустить секунду.",
+  },
+  {
+    title: "Вернитесь в момент X",
+    text: "Пока открыто 15-секундное окно, нажмите «Я ЗДЕСЬ» — и вы увидите, сколько людей рядом с вами прямо сейчас.",
+  },
+],
+faq: [
+  {
+    q: "Вы собираете персональные данные? Нужна ли регистрация?",
+    a: "Нет. Никакой регистрации, почты, телефонов или имён не требуется. Вы можете абсолютно анонимно как создать событие, так и поучаствовать в нём вне зависимости от темы, без малейшей угрозы для вашей безопасности (опция добровольно обозначить себя появится только в будущей коммерческой версии «Плюс» для брендов и авторов). Архитектура платформы прозрачна и проверяема (исходный код открыт для аудита) — в системе физически нет баз профилей. По своей сути INOTALONE — это анонимный инструмент-детектор, честно показывающий, по какому вопросу и среди какого количества людей существует живой консенсус.",
+  },
+  {
+    q: "Как это работает на практике и зачем это нужно?",
+    a: "По сути это живой индикатор-детектор, который позволяет по любому вопросу, наболевшей теме или культурному поводу увидеть, сколько людей готовы единовременно подтвердить согласие с вашей идеей. Создатель выбирает дату события и удобный пятиминутный слот, ориентируясь на время своей аудитории (платформа автоматически переведёт его в единое мировое время UTC, чтобы люди из любой точки планеты нажали кнопку в одну и ту же секунду), делится ссылкой, QR-кодом или 4-значным кодом, а в Час X открывается 15-секундное окно для единовременного нажатия «Я здесь». (Если опоздать в 15-секундное окно, кнопка закроется, чтобы сохранить честность волны, но итоговый результат останется открытым для просмотра).",
+  },
+  {
+    q: "Можно ли занимать один и тот же слот по времени?",
+    a: "Да, без проблем. В одну и ту же минуту может параллельно проходить хоть десять, хоть сотня или тысяча разных событий на разные темы — они никак не мешают друг другу и не конкурируют за экран. Единственное ограничение — нельзя дублировать абсолютно идентичное событие на одно и то же время, чтобы не дробить участников одной волны.",
+  },
+  {
+    q: "Что такое хэш?",
+    a: "Это SHA-256 от идентификатора события, времени старта в UTC и итогового числа нажавших «Я здесь». Печать результата, а не запись в блокчейне. Публичная фиксация запланирована в v1.0.",
+  },
+  {
+    q: "Кто следит за содержанием?",
+    a: "На каждом событии есть кнопка «Пожаловаться». Насилие, терроризм, мошенничество и призывы к свержению власти запрещены.",
+  },
+  {
+    q: "Донат — это билет?",
+    a: "Нет. Донаты держат проект включённым. Они не покупают место в счётчике и не меняют итог.",
+  },
+],
+roadmap: [
+  {
+    version: "v0.1",
+    status: "now" as const,
+    title: "Базовый функционал (Работает сейчас и навсегда бесплатен)",
+    text: "Это фундамент платформы и наша нерушимая декларация: любой человек может абсолютно анонимно создать событие, анонимно в нём поучаствовать и зафиксировать своё присутствие в момент X. Эта база уже работает и навсегда останется свободной без регистрации и оплаты.",
+  },
+  {
+    version: "v0.2",
+    status: "soon" as const,
+    title: "Пакет “Плюс” (Инструменты для брендов, авторов и кампаний)",
+    text: "Помимо бесплатной анонимной базы появятся коммерческие опции для брендов, артистов, медиа и всех, кто запускает вовлекающие кампании: возможность оформить страницу события под свой стиль (фирменный баннер, визуальные акценты, прямая ссылка), расширить охват на витрине и проводить наглядные замеры живого отклика аудитории.",
+  },
+  {
+    version: "v1.0",
+    status: "later" as const,
+    title: "Блокчейн-сертификаты участия и открытый API",
+    text: "Внедрение блокчейн-инструментов для вечной фиксации результатов событий. Каждый участник при желании сможет сгенерировать цифровой сертификат участия (NFT / памятный токен) как неоспоримое доказательство причастности к событию. Параллельно откроется API и встраиваемые виджеты для медиа, стримеров и сайтов.",
+  },
+],
+terms: [
+  {
+    title: "Что это за место",
+    text: "INOTALONE — платформа пользовательского контента. Мы даём инструмент, люди публикуют события. Платформа не организатор вашей встречи, не редакция и не партия.",
+  },
+  {
+    title: "Приватность",
+    text: "Мы не просим аккаунт и не собираем имена, телефоны, точную геолокацию и контакты. Случайный идентификатор устройства остаётся в браузере и нужен только против повторного нажатия. Не пишите персональные данные в тексте события.",
+  },
+  {
+    title: "Запрещено",
+    text: "Нельзя использовать проект для насилия, угроз, терроризма, мошенничества, незаконных товаров, сексуального контента с участием несовершеннолетних и призывов к свержению власти. Мирное присутствие уместно. Инструкции, как причинить вред, — нет.",
+  },
+  {
+    title: "Жалобы",
+    text: "У каждого события есть кнопка «Пожаловаться». Мы храним идентификатор события, причину и тот же случайный идентификатор устройства. Событие, которое нарушает правила, может быть скрыто. Мгновенный разбор каждой жалобы не обещаем.",
+  },
+  {
+    title: "Донаты",
+    text: "Донаты — добровольные дары, чтобы проект оставался онлайн. Это не покупка результата, голоса или привилегии в счётчике. Сверьте адрес кошелька на странице перед отправкой. Отменить криптоперевод мы не можем.",
+  },
+  {
+    title: "Без гарантий",
+    text: "Платформа работает как есть. Часы могут разойтись, сеть может не успеть, и итог равен только тем нажатиям, которые дошли до сервера за эти 15 секунд. Хэш описывает записанный результат. Это не юридический сертификат.",
+  },
+  {
+    title: "Изменения",
+    text: "Правила могут обновляться вместе с развитием проекта. Дата на этой странице — текущая редакция. Создавая событие или присоединяясь к нему, вы принимаете эти правила.",
+  },
+],
+};
 export const en = {
   slogan: "Strength of Unity",
   square: "INOTALONE",
@@ -251,11 +327,11 @@ export const en = {
   rules: "Rules",
   create: "Create Event",
   homeIntro:
-    "An independent open tool for shared presence. Create your own event to capture real consensus, or choose an event from the feed, tap \"I am here\" within the 15-second window, and prove in a single second that you are not alone.",
+    "An anonymous, independent consensus tool. Create your own event to capture real consensus on any question, or choose an event from the feed, tap \"I am here\" during the scheduled 15-second window, and prove in a single moment that you are not alone.",
   language: "Language",
   themeToLight: "Light theme",
   themeToDark: "Dark theme",
-  loading: "Loading platform...",
+  loading: "Loading...",
   liveCount: "Live count",
   totalEvents: "Events",
   totalPeople: "Participants",
@@ -271,7 +347,7 @@ export const en = {
   sort: "Sort",
   sortTime: "By start time",
   sortPeople: "By participants",
-  upcoming: "Other upcoming events",
+  upcoming: "Upcoming events",
   emptyUpcoming: "No other upcoming events yet.",
   noMatch: "Nothing matches. Try a different phrase.",
   demoOffline:
@@ -332,7 +408,7 @@ export const en = {
   downloadCard: "Download story card",
   downloading: "Building the card…",
   cardFail: "Could not build the PNG. Allow downloads and try again.",
-  cardPreview: "Story card preview, 1080×1080",
+  cardPreview: "Story card preview, 1080×1920",
   createYours: "Create your event",
   support: "Support the project",
   report: "Report",
@@ -357,7 +433,8 @@ export const en = {
   faqTitle: "Short FAQ",
   roadmapTitle: "Roadmap",
   donateTitle: "Support the project",
-  donateLead: "The project lives on donations.",
+  donateLead:
+    "INOTALONE is an independent private initiative with no corporations or governments behind it. We created this tool to give everyone the opportunity to anonymously unite people around a question that matters to them and feel a shared presence with like-minded people.",
   donateNote:
     "A donation is a voluntary gift, not a ticket and not a place in the count. Check the address before you send. We cannot reverse a crypto transfer.",
   walletMissing: "No address yet. Add it in src/config/donations.ts.",
@@ -369,10 +446,10 @@ export const en = {
   termsUpdated: "Updated 30 November 2026",
   footerNote: "Peaceful presence. No names. No feed.",
   paragraphs: [
-    "Digital Square is a place where people show up in the same second. Not a feed, not a chat, not a stage for an algorithm. A shared point in time.",
-    "For example, when a brand or manufacturer loudly claims that “everyone loves our product”, you can create an event and post an honest counter-question — and everyone who disagrees will press the button in one second, revealing the real scale of an alternative opinion. We do not claim official expertise, but we give people a live, honest, and independent tool to see true feedback in real time.",
-    "You do not leave a name. You press Count me in, come back at moment X, and within 15 seconds mark I am here. The square answers with a number. That is enough to say: I am not alone.",
-    "The square is for peaceful presence. It does not coordinate violence, it does not build dossiers, and it does not belong to a party, a brand, or a state. Right now it lives on donations.",
+    "In the modern world, where everyone is constantly visible and connected, a deep paradox emerges: on many questions that truly matter to us, we still cannot be sure whether there are others who share our views. The main mission of the INOTALONE platform is to solve this problem.",
+    "We have created a space where anyone can initiate an event on any question that matters to them and see in a single moment that there are others who share their views. It is not a social network where your identity is exposed, but a way to express your stance and shared presence without revealing personal data—even on sensitive questions where someone prefers not to disclose their name. It is a shared point in time that gives an honest sense of belonging.",
+    "The cornerstone principle of INOTALONE is the absolute integrity of numbers. We do not care who exactly pressed the button—we care only about how many of us there are. An event here is not a physical gathering in the real world, but a synchronous digital reaction to an idea, statement, or gesture.",
+    "We do not claim official expertise, yet we give people a live, honest, and anonymous detector tool to see true consensus in real time. The platform is open for constructive presence: it does not coordinate violence, does not build dossiers, and does not belong to a corporation or a state.",
   ],
   creatorSteps: [
     {
@@ -412,8 +489,12 @@ export const en = {
   ],
   faq: [
     {
-      q: "Why is this needed and can we verify other people's claims?",
-      a: "For example, when a brand or manufacturer loudly claims that “everyone loves our product”, you can create an event and post an honest counter-question — and everyone who disagrees will press the button in one second, revealing the real scale of an alternative opinion. We do not claim official expertise, but we give people a live, honest, and independent tool to see true feedback in real time.",
+      q: "Do you collect personal data? Is registration required?",
+      a: "No. No registration, email, phone numbers, or names are required. You can both create and join an event completely anonymously regardless of the topic, with zero risk to your privacy. The platform architecture is transparent and verifiable—there are physically no user profile databases in the system.",
+    },
+    {
+      q: "How does it work in practice and why is it needed?",
+      a: "It acts as a live detector tool that lets you see how many people are ready to simultaneously confirm agreement with your idea on any question or cultural moment. The creator picks the event date and a convenient five-minute slot tailored to their audience's timezone (the platform automatically syncs it to universal UTC time so people anywhere on Earth press the button in the exact same second), shares the link, QR code, or 4-digit code, and at Moment X a 15-second window opens to tap I AM HERE.",
     },
     {
       q: "Can several events happen at once?",
@@ -422,10 +503,6 @@ export const en = {
     {
       q: "What is the hash?",
       a: "SHA-256 of the event id, the UTC start time, and the final number of people who pressed I am here. A seal of the outcome, not a blockchain record. Public anchoring is planned for v1.0.",
-    },
-    {
-      q: "What if I miss the 15 seconds?",
-      a: "The window closes. Count me in stays as readiness. The final number includes only people who pressed I am here in time.",
     },
     {
       q: "Who moderates?",
@@ -440,20 +517,20 @@ export const en = {
     {
       version: "v0.1",
       status: "now" as const,
-      title: "Open square",
-      text: "Events, a timer, 15 seconds of presence, a story card, and a project that lives on donations.",
+      title: "Core Platform (Live now and free forever)",
+      text: "This is the foundation of the platform and our unbreakable declaration: anyone can create an event completely anonymously, participate anonymously, and seal their presence at Moment X. This core platform is already live and will remain free forever without registration or payments.",
     },
     {
       version: "v0.2",
       status: "soon" as const,
-      title: "Plus pack",
-      text: "For authors and brands: banners and links on an event, clearly marked as paid dressing.",
+      title: "Plus Pack (Tools for brands, creators, and campaigns)",
+      text: "Alongside the free anonymous core, commercial options will launch for brands, artists, media, and campaign hosts: custom page styling (branded banners, visual accents, direct links), expanded showcase visibility, and clear measurements of live audience consensus.",
     },
     {
       version: "v1.0",
       status: "later" as const,
-      title: "Seal and API",
-      text: "Anchor outcomes on a public blockchain and open a read API so anyone can verify a count.",
+      title: "Blockchain Certificates & Open API",
+      text: "Introducing blockchain tools for permanent anchoring of event outcomes. Every participant will optionally be able to generate a digital certificate of participation (NFT / commemorative token) as undeniable proof of shared presence, alongside a public API and embeddable widgets.",
     },
   ],
   terms: [
@@ -463,32 +540,29 @@ export const en = {
     },
     {
       title: "Privacy",
-      text: "We do not ask for an account. We do not collect names, phone numbers, precise location, or contacts. A random device id stays in your browser so one device cannot be counted twice. Do not put personal data in an event text.",
+      text: "We do not ask for an account. We do not collect names, phone numbers, precise location, or contacts. A random device id stays in your browser solely to prevent duplicate presses. Do not enter personal data in event text.",
     },
     {
       title: "Forbidden",
-      text: "Do not use the square for violence, threats, terrorism, fraud, illegal goods, sexual content involving minors, or calls to overthrow a government. Peaceful presence is welcome. Instructions for harm are not.",
+      text: "You may not use the platform for violence, threats, terrorism, fraud, illegal goods, sexual content involving minors, or calls to overthrow a government. Peaceful presence is welcome. Instructions on how to cause harm are not.",
     },
     {
       title: "Reports",
-      text: "Every event has a Report button. We store the event id, a reason, and the same random device id. An event that breaks these rules can be hidden. We do not promise to review every report instantly.",
+      text: "Every event has a Report button. We store the event id, the reason, and the same random device id. Events violating the rules may be hidden. We do not promise instant review of every report.",
     },
     {
       title: "Donations",
-      text: "Donations are voluntary gifts that keep the project online. They are not a purchase of a result, a vote, or a privilege in the count. Check the wallet address on the page before you send. We cannot reverse a crypto transfer.",
+      text: "Donations are voluntary gifts to keep the project online. They do not buy a result, a vote, or a privilege in the count. Double-check the wallet address on the page before sending. Crypto transfers cannot be reversed.",
     },
     {
-      title: "No warranty",
-      text: "The square is offered as it is. Clocks can drift, networks can fail, and a count is only the presses that reached the server in those 15 seconds. The hash describes the recorded outcome. It is not a legal certificate.",
+      title: "No warranties",
+      text: "The platform is provided as is. Clocks may drift, networks may lag, and the outcome reflects only presses that reached the server within those 15 seconds. The hash describes the recorded outcome and is not a legal certificate.",
     },
     {
       title: "Changes",
-      text: "These rules can change as the square grows. The date on this page is the current version. Creating an event or joining one means you accept them.",
+      text: "These rules may be updated as the platform evolves. The date on this page reflects the current revision. By creating or joining an event, you accept these rules.",
     },
   ],
 };
 
 export type Dictionary = typeof ru;
-
-const _englishMatchesRussian: Dictionary = en;
-void _englishMatchesRussian;
