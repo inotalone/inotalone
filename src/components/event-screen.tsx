@@ -9,6 +9,7 @@ import { Countdown } from "@/components/countdown";
 import { peopleLine, useI18n } from "@/components/providers";
 import { downloadQr, QrPanel } from "@/components/qr-panel";
 import { StoryCard } from "@/components/story-card";
+import { SunLoader } from "@/components/sun-loader";
 import { useNow } from "@/components/use-now";
 import { finalizeEvent, getEvent, mapRow, registerIntent, registerPresence, sendReport } from "@/lib/data";
 import { hasFlag } from "@/lib/device";
@@ -21,39 +22,6 @@ import type { EventRow, ReportReason, SquareEvent } from "@/lib/types";
 import { buttonGhost, buttonPrimary, fieldClass } from "@/lib/ui";
 
 const reasons: ReportReason[] = ["spam", "violence", "fraud", "other"];
-
-function SunLoader({ locale }: { locale: string }) {
-  return (
-    <div className="flex min-h-[55vh] w-full flex-col items-center justify-center gap-4">
-      <svg
-        className="h-11 w-11 animate-spin text-[#6366F1]"
-        style={{ animationDuration: "2.4s" }}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      >
-        <line x1="12" y1="2" x2="12" y2="5" />
-        <line x1="12" y1="19" x2="12" y2="22" />
-        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
-        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
-        <line x1="2" y1="12" x2="5" y2="12" />
-        <line x1="19" y1="12" x2="22" y2="12" />
-        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
-        <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
-      </svg>
-      <div className="flex items-center gap-1 text-sm font-medium tracking-wide text-silver">
-        <span>{locale === "en" ? "Loading" : "Загрузка"}</span>
-        <span className="inline-flex">
-          <span className="animate-bounce" style={{ animationDelay: "0ms" }}>.</span>
-          <span className="animate-bounce" style={{ animationDelay: "150ms" }}>.</span>
-          <span className="animate-bounce" style={{ animationDelay: "300ms" }}>.</span>
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function buildGoogleCalendarUrl(event: SquareEvent, url: string, locale: string) {
   const start = new Date(event.starts_at);
@@ -460,13 +428,13 @@ export function EventScreen({ id }: { id: string }) {
                   <p className="mt-2 text-sm text-silver">{t.hashWait}</p>
                 )}
               </div>
-              <div>
-                <p className="mb-3 text-sm text-silver">
+              <div className="flex flex-col items-center">
+                <p className="mb-3 w-full text-sm text-silver">
                   {locale === "en"
                     ? "Your participation card (1080×1920) — save and share on social media to mark your presence"
                     : "Карточка вашего участия (1080×1920) — сохраните и разместите в соцсетях, если хотите поделиться своим присутствием"}
                 </p>
-                <div className="mx-auto h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
+                <div className="h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
                   <div className="origin-top-left scale-[0.2222]">
                     <StoryCard
                       ref={cardRef}
