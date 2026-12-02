@@ -1,5 +1,6 @@
 let audioCtx: AudioContext | null = null;
 let muted = false;
+let listenersBound = false;
 
 export function isSoundMuted(): boolean {
   if (typeof window === "undefined") return false;
@@ -22,12 +23,46 @@ export function unlockAudio(): void {
     window.AudioContext ||
     (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   if (!Ctx) return;
+
   if (!audioCtx) {
     audioCtx = new Ctx();
   }
+
   if (audioCtx.state === "suspended") {
     audioCtx.resume().catch(() => {});
   }
+
+  try {
+    const buffer = audioCtx.createBuffer(1, 1, 22050);
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(audioCtx.destination);
+    source.start(0);
+  } catch {
+    // Ignore unlock buffer errors
+  }
+}
+
+function bindMobileUnlock(): void {
+  if (typeof window === "undefined" || listenersBound) return;
+  listenersBound = true;
+
+  const handler = () => {
+    unlockAudio();
+    if (audioCtx && audioCtx.state === "running") {
+      window.removeEventListener("touchstart", handler);
+      window.removeEventListener("pointerdown", handler);
+      window.removeEventListener("click", handler);
+    }
+  };
+
+  window.addEventListener("touchstart", handler, { passive: true });
+  window.addEventListener("pointerdown", handler, { passive: true });
+  window.addEventListener("click", handler, { passive: true });
+}
+
+if (typeof window !== "undefined") {
+  bindMobileUnlock();
 }
 
 export function playTickSound(isFinalTen = false): void {
@@ -53,27 +88,43 @@ export function playTickSound(isFinalTen = false): void {
   osc.stop(now + 0.12);
 }
 
-export function playPresenceChord(): void {
+export async function playPresenceChord(): Promise<void> {
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try {
+      navigator.vibrate([45, 30, 80]);
+    } catch {
+      // Ignore vibration errors
+    }
+  }
+
   if (isSoundMuted()) return;
   unlockAudio();
   if (!audioCtx) return;
 
-  const now = audioCtx.currentTime;
+  if (audioCtx.state === "suspended") {
+    try {
+      await audioCtx.resume();
+    } catch {
+      return;
+    }
+  }
+
+  const ctx = audioCtx;
+  const now = ctx.currentTime;
   const freqs = [220, 277.18, 329.63, 440, 659.25];
 
   freqs.forEach((f, idx) => {
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.type = idx % 2 === 0 ? "sine" : "triangle";
     osc.frequency.setValueAtTime(f, now);
 
     gain.gain.setValueAtTime(0.0005, now);
-    gain.gain.linearRampToValueAtTime(0.14 / (idx * 0.3 + 1), now + 0.25);
+    gain.gain.linearRampToValueAtTime(0.18 / (idx * 0.3 + 1), now + 0.25);
     gain.gain.exponentialRampToValueAtTime(0.0005, now + 3.4);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 3.5);
   });
