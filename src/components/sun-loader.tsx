@@ -26,14 +26,9 @@ export function SunLoader({ locale = "ru" }: { locale?: string }) {
         ))}
       </svg>
 
-      <div className="flex items-center gap-1 text-sm font-medium tracking-wide text-silver">
-        <span>{locale === "en" ? "Loading" : "Загрузка"}</span>
-        <span className="inline-flex">
-          <span className="animate-bounce" style={{ animationDelay: "0ms" }}>.</span>
-          <span className="animate-bounce" style={{ animationDelay: "150ms" }}>.</span>
-          <span className="animate-bounce" style={{ animationDelay: "300ms" }}>.</span>
-        </span>
-      </div>
+      <p className="text-sm font-medium tracking-wide text-silver">
+        {locale === "en" ? "Loading" : "Загрузка"}
+      </p>
     </div>
   );
 }
