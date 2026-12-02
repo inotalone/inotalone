@@ -29,6 +29,23 @@ function pickFeatured(events: SquareEvent[], now: number) {
   );
 }
 
+function SwipeFingerHint({ locale }: { locale: string }) {
+  return (
+    <div className="flex items-center gap-1.5 text-xs text-silver sm:hidden">
+      <span>{locale === "en" ? "Swipe" : "Листайте"}</span>
+      <span className="inline-flex animate-pulse items-center text-[#38BDF8]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+          <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+          <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          <path d="M7 2H3m0 0 2-2M3 2l2 2" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
 export function HomeScreen() {
   const { t, locale } = useI18n();
   const now = useNow();
@@ -91,7 +108,6 @@ export function HomeScreen() {
   const past = useMemo(() => {
     if (statusFilter === "upcoming") return [];
     const list = events.filter((event) => {
-      if (event.source === "local") return false;
       if (featured && event.id === featured.id) return false;
       if (now === null || phaseOf(event.starts_at, clock) !== "after") return false;
       if (langFilter !== "all" && event.language !== langFilter) return false;
@@ -119,6 +135,7 @@ export function HomeScreen() {
       : "Независимый открытый инструмент сопричастности. Создайте собственное событие, чтобы зафиксировать реальный консенсус...";
       return (
         <div className="flex flex-col gap-4 sm:gap-6">
+          {/* 1. Вводный текст */}
           <section className="card-rim rounded-2xl border border-line bg-card px-4 py-3 text-xs leading-relaxed text-silver sm:text-sm">
             <div className="sm:hidden">
               {!introOpen ? (
@@ -164,8 +181,27 @@ export function HomeScreen() {
             </div>
           </section>
     
+          {/* Десктопная версия счётчиков: друг над другом перед Главным событием дня */}
+          <section className="hidden md:grid md:grid-cols-1 md:gap-3">
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-silver">{t.totalEvents}</p>
+                <p className="text-xs text-silver/70">{t.liveCount}</p>
+              </div>
+              <p className="text-2xl font-bold tabular-nums sm:text-3xl">{load ? events.length : "—"}</p>
+            </article>
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-silver">{t.totalPeople}</p>
+                <p className="text-xs text-silver/70">{t.liveCount}</p>
+              </div>
+              <p className="text-2xl font-bold tabular-nums sm:text-3xl">{load ? people : "—"}</p>
+            </article>
+          </section>
+    
           {!load ? <SunLoader locale={locale} /> : null}
     
+          {/* 2. Главное событие дня */}
           {featured && featuredVisible ? (
             <section className="card-rim rounded-2xl border border-line bg-card p-4 sm:p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-silver">{t.featured}</p>
@@ -217,37 +253,65 @@ export function HomeScreen() {
             </section>
           ) : null}
     
-          <section className="grid grid-cols-2 gap-2.5 sm:gap-3">
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5 sm:px-4 sm:py-3">
+          {/* 3. Мобильная версия счётчиков: строго рядом в 2 колонки под Главным событием дня */}
+          <section className="grid grid-cols-2 gap-2.5 md:hidden">
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5">
               <div className="min-w-0 pr-1">
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver sm:text-[11px]">{t.totalEvents}</p>
-                <p className="truncate text-[11px] text-silver/70 sm:text-xs">{t.liveCount}</p>
+                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver">{t.totalEvents}</p>
+                <p className="truncate text-[11px] text-silver/70">{t.liveCount}</p>
               </div>
-              <p className="shrink-0 text-xl font-bold tabular-nums sm:text-3xl">{load ? events.length : "—"}</p>
+              <p className="shrink-0 text-xl font-bold tabular-nums">{load ? events.length : "—"}</p>
             </article>
-            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5 sm:px-4 sm:py-3">
+            <article className="card-rim flex items-center justify-between rounded-2xl border border-line bg-card px-3 py-2.5">
               <div className="min-w-0 pr-1">
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver sm:text-[11px]">{t.totalPeople}</p>
-                <p className="truncate text-[11px] text-silver/70 sm:text-xs">{t.liveCount}</p>
+                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-silver">{t.totalPeople}</p>
+                <p className="truncate text-[11px] text-silver/70">{t.liveCount}</p>
               </div>
-              <p className="shrink-0 text-xl font-bold tabular-nums sm:text-3xl">{load ? people : "—"}</p>
+              <p className="shrink-0 text-xl font-bold tabular-nums">{load ? people : "—"}</p>
             </article>
           </section>
+      {/* 4. Предстоящие события: СНАЧАЛА заголовок + палец + карточки, ПОТОМ поиск и фильтры */}
       <section className="flex flex-col gap-4">
         {statusFilter !== "past" ? (
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-2xl sm:text-3xl">
-              {locale === "en" ? "Upcoming events" : "Предстоящие события"}
-            </h2>
-            {rest.length > 1 ? (
-              <span className="text-xs text-silver sm:hidden">
-                {locale === "en" ? "Swipe →" : "Листайте →"}
-              </span>
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-2xl sm:text-3xl">
+                {locale === "en" ? "Upcoming events" : "Предстоящие события"}
+              </h2>
+              <SwipeFingerHint locale={locale} />
+            </div>
+
+            {rest.length > 0 ? (
+              <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+                {rest.map((event) => (
+                  <div key={event.id} className="w-[86vw] max-w-[360px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+                    <EventCard event={event} now={now} />
+                  </div>
+                ))}
+              </div>
+            ) : load ? (
+              needle || langFilter !== "all" ? (
+                <p className="text-silver">{t.noMatch}</p>
+              ) : (
+                <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
+                  <div className="card-rim flex min-h-[200px] w-[86vw] max-w-[360px] shrink-0 snap-center flex-col justify-between rounded-2xl border border-dashed border-line bg-card/60 p-5 sm:w-auto sm:max-w-none">
+                    <p className="text-sm leading-relaxed text-silver">
+                      {locale === "en"
+                        ? "Want to gather people around your own question or moment?"
+                        : "Хотите собрать людей вокруг своего вопроса или момента?"}
+                    </p>
+                    <Link href="/create" className={`${buttonPrimary} mt-4 w-full text-sm`}>
+                      + {t.create}
+                    </Link>
+                  </div>
+                </div>
+              )
             ) : null}
-          </div>
+          </>
         ) : null}
 
-        <div className="grid gap-3 sm:grid-cols-12">
+        {/* 5. Поиск по заголовку и описанию, Статус, Язык, Сортировка — ПОД карточками */}
+        <div className="grid gap-3 pt-1 sm:grid-cols-12">
           <label className="text-sm text-silver sm:col-span-5">
             {t.search}
             <input
@@ -293,39 +357,9 @@ export function HomeScreen() {
             </select>
           </label>
         </div>
-
-        {statusFilter !== "past" ? (
-          <>
-            {load && rest.length === 0 ? (
-              needle || langFilter !== "all" ? (
-                <p className="text-silver">{t.noMatch}</p>
-              ) : (
-                <div className="card-rim flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-5 sm:flex-row sm:items-center">
-                  <p className="text-sm leading-relaxed text-silver">
-                    {locale === "en"
-                      ? "Want to gather people around your own question or moment?"
-                      : "Хотите собрать людей вокруг своего вопроса или момента?"}
-                  </p>
-                  <Link href="/create" className={`${buttonPrimary} shrink-0 px-5 py-2.5 text-sm`}>
-                    + {t.create}
-                  </Link>
-                </div>
-              )
-            ) : null}
-
-            {rest.length > 0 ? (
-              <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-                {rest.map((event) => (
-                  <div key={event.id} className="w-[86vw] max-w-[360px] shrink-0 snap-center sm:w-auto sm:max-w-none">
-                    <EventCard event={event} now={now} />
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </>
-        ) : null}
       </section>
 
+      {/* 6. Минувшие события — свёрнутая гармошка в самом низу */}
       {load && past.length > 0 ? (
         <section className="mt-1 border-t border-line/60 pt-4 sm:mt-2 sm:pt-6">
           <button
