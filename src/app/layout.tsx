@@ -40,9 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="ru"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} h-full overflow-x-hidden`}
     >
-      <body className="flex min-h-full flex-col font-sans antialiased">
+      <body className="flex min-h-full flex-col overflow-x-hidden font-sans antialiased">
         <Providers>
           <Header />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>

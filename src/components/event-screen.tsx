@@ -4,6 +4,7 @@ import { toPng } from "html-to-image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Countdown } from "@/components/countdown";
 import { peopleLine, useI18n } from "@/components/providers";
 import { downloadQr, QrPanel } from "@/components/qr-panel";
@@ -20,6 +21,39 @@ import type { EventRow, ReportReason, SquareEvent } from "@/lib/types";
 import { buttonGhost, buttonPrimary, fieldClass } from "@/lib/ui";
 
 const reasons: ReportReason[] = ["spam", "violence", "fraud", "other"];
+
+function SunLoader({ locale }: { locale: string }) {
+  return (
+    <div className="flex min-h-[55vh] w-full flex-col items-center justify-center gap-4">
+      <svg
+        className="h-11 w-11 animate-spin text-[#6366F1]"
+        style={{ animationDuration: "2.4s" }}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      >
+        <line x1="12" y1="2" x2="12" y2="5" />
+        <line x1="12" y1="19" x2="12" y2="22" />
+        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+        <line x1="2" y1="12" x2="5" y2="12" />
+        <line x1="19" y1="12" x2="22" y2="12" />
+        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+        <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+      </svg>
+      <div className="flex items-center gap-1 text-sm font-medium tracking-wide text-silver">
+        <span>{locale === "en" ? "Loading" : "Загрузка"}</span>
+        <span className="inline-flex">
+          <span className="animate-bounce" style={{ animationDelay: "0ms" }}>.</span>
+          <span className="animate-bounce" style={{ animationDelay: "150ms" }}>.</span>
+          <span className="animate-bounce" style={{ animationDelay: "300ms" }}>.</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 function buildGoogleCalendarUrl(event: SquareEvent, url: string, locale: string) {
   const start = new Date(event.starts_at);
@@ -38,7 +72,6 @@ function buildGoogleCalendarUrl(event: SquareEvent, url: string, locale: string)
   });
   return `https://google.com{params.toString()}`;
 }
-
 export function EventScreen({ id }: { id: string }) {
   const { t, locale } = useI18n();
   const now = useNow();
@@ -57,10 +90,15 @@ export function EventScreen({ id }: { id: string }) {
   const [reportOpen, setReportOpen] = useState(false);
   const [reason, setReason] = useState<ReportReason>("spam");
   const [details, setDetails] = useState("");
+  const [mounted, setMounted] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const shareRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const eventRef = useRef<SquareEvent | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setCreatedOpen(search.get("created") === "1");
@@ -279,7 +317,7 @@ export function EventScreen({ id }: { id: string }) {
     );
   }
 
-  if (!event) return <p className="text-silver">{t.loading}</p>;
+  if (!event) return <SunLoader locale={locale} />;
 
   const phrase = peopleLine(locale, event.participation_count, event.title);
   const othersCount = Math.max(0, event.intent_count - 1);
@@ -301,7 +339,11 @@ export function EventScreen({ id }: { id: string }) {
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">{event.title}</h1>
 
         <div className="mt-6">
-          {phase === null && !pressed ? <p className="text-silver">{t.loading}</p> : null}
+          {phase === null && !pressed ? (
+            <div className="flex items-center justify-center py-8 text-silver">
+              <span className="text-sm">{locale === "en" ? "Syncing clock..." : "Синхронизация времени..."}</span>
+            </div>
+          ) : null}
           {phase === "before" ? (
             <>
               <Countdown startsAt={event.starts_at} now={now} labels={t} />
@@ -470,9 +512,7 @@ export function EventScreen({ id }: { id: string }) {
               </div>
             </div>
           ) : null}
-          {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
-        </div>
-        {(event.preview || event.description) ? (
+{error ? {error} : null}{(event.preview || event.description) ? (
           <div className="mt-6 border-t border-line/50 pt-5">
             {event.preview ? (
               <p className="max-w-3xl text-base font-semibold leading-relaxed text-[#38BDF8]">
@@ -550,92 +590,100 @@ export function EventScreen({ id }: { id: string }) {
         </button>
       </div>
 
-      {/* Модальное окно «Событие готово» — строго по центру на любом экране */}
-      {createdOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div ref={modalRef} className="relative mx-auto w-full max-w-md rounded-2xl border border-line bg-card p-5 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => {
-                setCreatedOpen(false);
-                router.replace(`/event/${event.id}`);
-              }}
-              className="hover:border-accent absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-lg text-silver transition-colors hover:text-fg"
-              aria-label={t.close}
-            >
-              ×
-            </button>
-            <h2 className="pr-10 font-display text-2xl sm:text-3xl">{t.createdTitle}</h2>
-            {search.get("local") === "1" ? <p className="mt-2.5 text-xs leading-relaxed text-silver sm:text-sm">{t.savedLocally}</p> : null}
-            <p className="mt-2.5 break-all text-xs text-silver sm:text-sm">{url}</p>
-            <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-stretch">
-              <div className="w-44 shrink-0 sm:w-auto">
-                <QrPanel value={url} />
-              </div>
-              <div className="flex w-full flex-col justify-center gap-2">
-                <button type="button" className={`${buttonPrimary} w-full`} onClick={() => void onCopy(url)}>
-                  {copied ? t.copied : t.copyLink}
-                </button>
-                <button type="button" className={`${buttonGhost} w-full`} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
-                  {t.downloadQr}
-                </button>
-              </div>
-            </div>
-            <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-silver sm:text-sm">
-              {locale === "en"
-                ? "Share this link so more people learn about the event."
-                : "Поделитесь этой ссылкой, чтобы о событии узнало больше людей."}
-            </p>
-            <div className="mt-4">
-              <button
-                type="button"
-                className={`${buttonGhost} w-full`}
-                onClick={() => {
-                  setCreatedOpen(false);
-                  router.replace(`/event/${event.id}`);
-                }}
+      {mounted && createdOpen
+        ? createPortal(
+            <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6">
+              <div
+                ref={modalRef}
+                className="relative m-auto w-full max-w-[360px] rounded-2xl border border-line bg-card p-5 shadow-2xl sm:max-w-md"
               >
-                {t.close}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCreatedOpen(false);
+                    router.replace(`/event/${event.id}`);
+                  }}
+                  className="hover:border-accent absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-lg text-silver transition-colors hover:text-fg"
+                  aria-label={t.close}
+                >
+                  ×
+                </button>
+                <h2 className="pr-10 font-display text-2xl sm:text-3xl">{t.createdTitle}</h2>
+                {search.get("local") === "1" ? <p className="mt-2.5 text-xs leading-relaxed text-silver sm:text-sm">{t.savedLocally}</p> : null}
+                <p className="mt-2.5 break-all text-xs text-silver sm:text-sm">{url}</p>
+                <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-stretch">
+                  <div className="h-44 w-44 shrink-0 sm:h-auto sm:w-auto">
+                    <QrPanel value={url} />
+                  </div>
+                  <div className="flex w-full min-w-0 flex-col justify-center gap-2">
+                    <button type="button" className={`${buttonPrimary} w-full`} onClick={() => void onCopy(url)}>
+                      {copied ? t.copied : t.copyLink}
+                    </button>
+                    <button type="button" className={`${buttonGhost} w-full`} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
+                      {t.downloadQr}
+                    </button>
+                  </div>
+                </div>
+                <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-silver sm:text-sm">
+                  {locale === "en"
+                    ? "Share this link so more people learn about the event."
+                    : "Поделитесь этой ссылкой, чтобы о событии узнало больше людей."}
+                </p>
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    className={`${buttonGhost} w-full`}
+                    onClick={() => {
+                      setCreatedOpen(false);
+                      router.replace(`/event/${event.id}`);
+                    }}
+                  >
+                    {t.close}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
-      {reportOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <form onSubmit={onReport} className="mx-auto w-full max-w-md rounded-2xl border border-line bg-card p-5 shadow-2xl">
-            <h2 className="font-display text-3xl">{t.reportTitle}</h2>
-            <label className="mt-4 block text-sm text-silver">
-              {t.reportReason}
-              <select value={reason} onChange={(item) => setReason(item.target.value as ReportReason)} className={`${fieldClass} mt-2`}>
-                {reasons.map((item) => (
-                  <option key={item} value={item}>
-                    {reasonLabel[item]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="mt-4 block text-sm text-silver">
-              {t.reportDetails}
-              <textarea
-                maxLength={500}
-                value={details}
-                onChange={(item) => setDetails(item.target.value.slice(0, 500))}
-                className={`${fieldClass} mt-2 min-h-28 py-3`}
-              />
-            </label>
-            <div className="mt-4 flex flex-col gap-3">
-              <button type="submit" disabled={busy === "report"} className={buttonPrimary}>
-                {busy === "report" ? t.reportSending : t.reportSend}
-              </button>
-              <button type="button" className={buttonGhost} onClick={() => setReportOpen(false)}>
-                {t.close}
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
+      {mounted && reportOpen
+        ? createPortal(
+            <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6">
+              <form onSubmit={onReport} className="m-auto w-full max-w-[360px] rounded-2xl border border-line bg-card p-5 shadow-2xl sm:max-w-md">
+                <h2 className="font-display text-3xl">{t.reportTitle}</h2>
+                <label className="mt-4 block text-sm text-silver">
+                  {t.reportReason}
+                  <select value={reason} onChange={(item) => setReason(item.target.value as ReportReason)} className={`${fieldClass} mt-2`}>
+                    {reasons.map((item) => (
+                      <option key={item} value={item}>
+                        {reasonLabel[item]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="mt-4 block text-sm text-silver">
+                  {t.reportDetails}
+                  <textarea
+                    maxLength={500}
+                    value={details}
+                    onChange={(item) => setDetails(item.target.value.slice(0, 500))}
+                    className={`${fieldClass} mt-2 min-h-28 py-3`}
+                  />
+                </label>
+                <div className="mt-4 flex flex-col gap-3">
+                  <button type="submit" disabled={busy === "report"} className={buttonPrimary}>
+                    {busy === "report" ? t.reportSending : t.reportSend}
+                  </button>
+                  <button type="button" className={buttonGhost} onClick={() => setReportOpen(false)}>
+                    {t.close}
+                  </button>
+                </div>
+              </form>
+            </div>,
+            document.body,
+          )
+        : null}
     </article>
   );
 }
