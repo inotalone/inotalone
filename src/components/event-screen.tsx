@@ -550,9 +550,10 @@ export function EventScreen({ id }: { id: string }) {
         </button>
       </div>
 
+      {/* Модальное окно «Событие готово» — строго по центру на любом экране */}
       {createdOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center">
-          <div ref={modalRef} className="relative w-full max-w-md border border-line bg-card p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div ref={modalRef} className="relative mx-auto w-full max-w-md rounded-2xl border border-line bg-card p-5 shadow-2xl">
             <button
               type="button"
               onClick={() => {
@@ -564,16 +565,18 @@ export function EventScreen({ id }: { id: string }) {
             >
               ×
             </button>
-            <h2 className="pr-10 font-display text-3xl">{t.createdTitle}</h2>
-            {search.get("local") === "1" ? <p className="mt-3 text-sm leading-relaxed text-silver">{t.savedLocally}</p> : null}
-            <p className="mt-3 break-all text-sm">{url}</p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <QrPanel value={url} />
-              <div className="flex flex-col gap-2">
-                <button type="button" className={buttonPrimary} onClick={() => void onCopy(url)}>
+            <h2 className="pr-10 font-display text-2xl sm:text-3xl">{t.createdTitle}</h2>
+            {search.get("local") === "1" ? <p className="mt-2.5 text-xs leading-relaxed text-silver sm:text-sm">{t.savedLocally}</p> : null}
+            <p className="mt-2.5 break-all text-xs text-silver sm:text-sm">{url}</p>
+            <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-stretch">
+              <div className="w-44 shrink-0 sm:w-auto">
+                <QrPanel value={url} />
+              </div>
+              <div className="flex w-full flex-col justify-center gap-2">
+                <button type="button" className={`${buttonPrimary} w-full`} onClick={() => void onCopy(url)}>
                   {copied ? t.copied : t.copyLink}
                 </button>
-                <button type="button" className={buttonGhost} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
+                <button type="button" className={`${buttonGhost} w-full`} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
                   {t.downloadQr}
                 </button>
               </div>
@@ -600,8 +603,8 @@ export function EventScreen({ id }: { id: string }) {
       ) : null}
 
       {reportOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center">
-          <form onSubmit={onReport} className="w-full max-w-md border border-line bg-card p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <form onSubmit={onReport} className="mx-auto w-full max-w-md rounded-2xl border border-line bg-card p-5 shadow-2xl">
             <h2 className="font-display text-3xl">{t.reportTitle}</h2>
             <label className="mt-4 block text-sm text-silver">
               {t.reportReason}
