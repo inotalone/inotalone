@@ -312,6 +312,7 @@ export function EventScreen({ id }: { id: string }) {
               <span className="text-sm">{locale === "en" ? "Syncing clock..." : "Синхронизация времени..."}</span>
             </div>
           ) : null}
+
           {phase === "before" ? (
             <>
               <Countdown startsAt={event.starts_at} now={now} labels={t} />
@@ -382,6 +383,7 @@ export function EventScreen({ id }: { id: string }) {
               </div>
             </>
           ) : null}
+
           {phase === "live" && !pressed ? (
             <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#0B0D14] p-6 sm:static sm:mx-auto sm:aspect-square sm:w-full sm:max-w-[440px] sm:rounded-3xl sm:border sm:border-[#6366F1]/40 sm:shadow-[0_0_60px_rgba(99,102,241,0.35)]">
               <div className="relative flex flex-1 items-center justify-center">
@@ -406,6 +408,7 @@ export function EventScreen({ id }: { id: string }) {
               </p>
             </div>
           ) : null}
+
           {phase === "live" && pressed ? (
             <p className="mb-4 text-center text-sm uppercase tracking-[0.18em] text-silver">
               {t.hereNow}: {event.participation_count} · {secondsLeft}
@@ -480,7 +483,11 @@ export function EventScreen({ id }: { id: string }) {
               </div>
             </div>
           ) : null}
-{error ? {error} : null}{(event.preview || event.description) ? (
+
+          {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
+        </div>
+
+        {(event.preview || event.description) ? (
           <div className="mt-6 border-t border-line/50 pt-5">
             {event.preview ? (
               <p className="max-w-3xl text-base font-semibold leading-relaxed text-[#38BDF8]">
@@ -499,7 +506,6 @@ export function EventScreen({ id }: { id: string }) {
           {t.when}: <span className="font-medium text-fg">{formatWhen(event.starts_at, locale)}</span>
         </p>
       </section>
-
       <section ref={shareRef} className="border border-line bg-card p-4 sm:p-6">
         <h2 className="text-xs uppercase tracking-[0.18em] text-silver">{t.share}</h2>
         <p className="mt-3 break-all text-sm">{url}</p>
