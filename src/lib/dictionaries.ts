@@ -1,11 +1,12 @@
 export const ru = {
-  logo: "|+| INOTALONE",
-  slogan: "Я не один",
+  slogan: "Сила единства",
   square: "INOTALONE",
   home: "Главная",
   about: "О проекте и Roadmap",
   rules: "Правила",
   create: "Создать событие",
+  homeIntro:
+    "Независимый открытый инструмент сопричастности. Создайте собственное событие, чтобы зафиксировать реальный консенсус, или выберите событие в ленте, нажмите «Я здесь» в назначенный 15-секундный интервал и в одну секунду убедитесь, что вы не одни.",
   language: "Язык",
   themeToLight: "Светлая тема",
   themeToDark: "Тёмная тема",
@@ -243,13 +244,14 @@ export const ru = {
 };
 
 export const en = {
-  logo: "|+| INOTALONE",
-  slogan: "I not alone",
+  slogan: "Strength of Unity",
   square: "INOTALONE",
   home: "Home",
   about: "About & Roadmap",
   rules: "Rules",
   create: "Create Event",
+  homeIntro:
+    "An independent open tool for shared presence. Create your own event to capture real consensus, or choose an event from the feed, tap \"I am here\" within the 15-second window, and prove in a single second that you are not alone.",
   language: "Language",
   themeToLight: "Light theme",
   themeToDark: "Dark theme",

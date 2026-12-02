@@ -1,12 +1,13 @@
 "use client";
 
-import { Moon, Search, Sun } from "lucide-react";
+import { Moon, Search, Sun, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "@/components/providers";
 import { buttonPrimary } from "@/lib/ui";
 import { Logo } from "@/components/logo";
+import { soundManager } from "@/lib/sound";
 
 const links = [
   { href: "/", key: "home" as const },
@@ -19,7 +20,19 @@ export function Header() {
   const router = useRouter();
   const { t, locale, setLocale, theme, toggleTheme } = useI18n();
   const [roomCode, setRoomCode] = useState("");
-  const [searching, setSearching] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  useEffect(() => {
+    setMounted(true);
+    setSoundEnabled(soundManager.enabled);
+  }, []);
+
+  function toggleSound() {
+    const next = !soundEnabled;
+    soundManager.enabled = next;
+    setSoundEnabled(next);
+  }
 
   function handleRoomSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -30,7 +43,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line text-fg transition-colors" style={{ backgroundColor: "#0F1115", color: "#FFFFFF" }}>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <Link href="/">
@@ -52,11 +65,19 @@ export function Header() {
             </div>
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? t.themeToLight : t.themeToDark}
+              onClick={toggleSound}
+              aria-label="Toggle sound"
               className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-line bg-card text-fg transition hover:border-silver"
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              {mounted && !soundEnabled ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={mounted && theme === "dark" ? t.themeToLight : t.themeToDark}
+              className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-line bg-card text-fg transition hover:border-silver"
+            >
+              {mounted && theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
           </div>
         </div>

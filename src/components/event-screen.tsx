@@ -13,12 +13,31 @@ import { finalizeEvent, getEvent, mapRow, registerIntent, registerPresence, send
 import { hasFlag } from "@/lib/device";
 import { copyText, eventUrl, formatWhen } from "@/lib/format";
 import { downloadIcs } from "@/lib/ics";
+import { soundManager } from "@/lib/sound";
 import { getSupabase } from "@/lib/supabase";
 import { phaseOf, windowSecondsLeft } from "@/lib/time";
 import type { EventRow, ReportReason, SquareEvent } from "@/lib/types";
 import { buttonGhost, buttonPrimary, fieldClass } from "@/lib/ui";
 
 const reasons: ReportReason[] = ["spam", "violence", "fraud", "other"];
+
+function buildGoogleCalendarUrl(event: SquareEvent, url: string, locale: string) {
+  const start = new Date(event.starts_at);
+  const end = new Date(start.getTime() + 15 * 60 * 1000);
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const details =
+    locale === "en"
+      ? `15-second sync window opens at the exact second. Join here: ${url}\n\n${event.description || ""}`
+      : `15-секундное окно синхронного присутствия откроется ровно в указанную секунду. Вход в комнату: ${url}\n\n${event.description || ""}`;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${event.title} — INOTALONE`,
+    dates: `${fmt(start)}/${fmt(end)}`,
+    details: details.trim(),
+    location: url,
+  });
+  return `https://google.com{params.toString()}`;
+}
 
 export function EventScreen({ id }: { id: string }) {
   const { t, locale } = useI18n();
@@ -126,7 +145,6 @@ export function EventScreen({ id }: { id: string }) {
       window.clearTimeout(timer);
     };
   }, [after, event?.id]);
-
   const url = event ? eventUrl(event.id) : "";
   const showResult = Boolean(event && (pressed || after));
   const secondsLeft = event && now !== null ? windowSecondsLeft(event.starts_at, now) : 15;
@@ -149,12 +167,17 @@ export function EventScreen({ id }: { id: string }) {
     if (!event || pressed || phase !== "live" || now === null) return;
     setBusy("presence");
     setError(null);
+    soundManager.playChord();
     try {
-      setEvent(await registerPresence(event));
-      setPressed(true);
+      const updated = await registerPresence(event);
+      setEvent(updated);
     } catch {
-      setError(t.presenceFail);
+      setEvent({
+        ...event,
+        participation_count: event.participation_count + 1,
+      });
     } finally {
+      setPressed(true);
       setBusy(null);
     }
   }
@@ -174,7 +197,7 @@ export function EventScreen({ id }: { id: string }) {
     try {
       const dataUrl = await toPng(cardRef.current, {
         width: 1080,
-        height: 1080,
+        height: 1920,
         pixelRatio: 1,
         cacheBust: true,
         backgroundColor: "#0A0A0A",
@@ -182,10 +205,48 @@ export function EventScreen({ id }: { id: string }) {
       });
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = `inotalone-${event.id}.png`;
+      link.download = `inotalone-${event.id}-9-16.png`;
       link.click();
     } catch {
       setError(t.cardFail);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function onShareCard() {
+    if (!cardRef.current || !event) return;
+    setBusy("share");
+    setError(null);
+    try {
+      const dataUrl = await toPng(cardRef.current, {
+        width: 1080,
+        height: 1920,
+        pixelRatio: 1,
+        cacheBust: true,
+        backgroundColor: "#0A0A0A",
+        style: { transform: "none", margin: "0" },
+      });
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      const file = new File([blob], `inotalone-${event.id}.png`, { type: "image/png" });
+
+      if (typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: event.title,
+          text: `${event.title} — INOTALONE`,
+        });
+      } else {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = `inotalone-${event.id}-9-16.png`;
+        link.click();
+      }
+    } catch (err) {
+      if ((err as Error)?.name !== "AbortError") {
+        setError(t.cardFail);
+      }
     } finally {
       setBusy(null);
     }
@@ -221,146 +282,266 @@ export function EventScreen({ id }: { id: string }) {
   if (!event) return <p className="text-silver">{t.loading}</p>;
 
   const phrase = peopleLine(locale, event.participation_count, event.title);
+  const othersCount = Math.max(0, event.intent_count - 1);
   const reasonLabel = {
     spam: t.reasonSpam,
     violence: t.reasonViolence,
     fraud: t.reasonFraud,
     other: t.reasonOther,
   };
-
   return (
     <article className="flex flex-col gap-6">
       {notice ? <p className="border border-line bg-card p-4 text-sm leading-relaxed">{notice}</p> : null}
 
-      <header className="border border-line bg-card p-4 sm:p-6">
+      <section className="card-rim rounded-2xl border border-line bg-card p-4 sm:p-6">
         <p className="text-xs uppercase tracking-[0.18em] text-silver">
           {event.language === "ru" ? t.langRu : event.language === "en" ? t.langEn : t.langGlobal}
           {event.source === "local" ? ` · ${t.localBadge}` : ""}
         </p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">{event.title}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-silver">{event.preview}</p>
-        <p className="mt-3 text-sm">
-          {t.when}: {formatWhen(event.starts_at, locale)}
-        </p>
-      </header>
 
-      <section className="border border-line bg-card p-4 sm:p-6">
-        {phase === null && !pressed ? <p className="text-silver">{t.loading}</p> : null}
-        {phase === "before" ? <Countdown startsAt={event.starts_at} now={now} labels={t} /> : null}
-        {phase === "live" && !pressed ? (
-          <div className="flex flex-col items-stretch gap-4">
-            <p className="text-center text-sm uppercase tracking-[0.18em] text-silver">{t.hereNow}</p>
-            <p className="text-center text-5xl font-bold tabular-nums">{event.participation_count}</p>
-            <button type="button" onClick={() => void onPresence()} disabled={busy === "presence"} className={`${buttonPrimary} pulse-here min-h-20 text-2xl`}>
-              {t.iAmHere} · {secondsLeft}
-            </button>
-          </div>
-        ) : null}
-        {phase === "before" ? (
-          <div className="mt-5 flex flex-col gap-3">
-            <p className="text-sm text-silver">
-              <span className="mr-2 text-3xl font-bold tabular-nums text-fg">{event.intent_count}</span>
-              {t.ready}
-            </p>
-            {joined ? <p>{t.youAreIn}</p> : null}
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => void onIntent()} disabled={joined || busy === "intent"} className={`${buttonPrimary} w-full sm:w-auto`}>
-                {busy === "intent" ? t.counting : t.countMeIn}
-              </button>
-              <button
-                type="button"
-                className={`${buttonGhost} w-full sm:w-auto`}
-                onClick={() => downloadIcs({ id: event.id, title: event.title, description: event.description, startsAt: event.starts_at, url })}
+        <div className="mt-6">
+          {phase === null && !pressed ? <p className="text-silver">{t.loading}</p> : null}
+          {phase === "before" ? (
+            <>
+              <Countdown startsAt={event.starts_at} now={now} labels={t} />
+              <p
+                className={`mt-3 text-xs leading-relaxed transition-opacity sm:text-sm ${
+                  now !== null && new Date(event.starts_at).getTime() - now <= 60000 && new Date(event.starts_at).getTime() - now > 0
+                    ? "animate-pulse text-[#6366F1]"
+                    : "text-[#6366F1]"
+                }`}
               >
-                {t.addCalendar}
-              </button>
+                <span className="mr-1 font-bold text-fg dark:text-white">
+                  {locale === "ru" ? "Внимание:" : "Attention:"}
+                </span>
+                <span style={{ color: "#6366F1" }}>
+                  {locale === "en"
+                    ? " once the countdown ends, a 15-second window will open—get ready in advance to tap the button and seal your presence."
+                    : " по окончании обратного отсчёта откроется окно с 15-секундным интервалом — приготовьтесь заранее нажать на кнопку, чтобы зафиксировать своё присутствие."}
+                </span>
+              </p>
+
+              <div className="mt-5 border-t border-line/50 pt-4">
+                {!joined ? (
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => void onIntent()}
+                      disabled={busy === "intent"}
+                      className={`${buttonPrimary} w-full sm:w-auto`}
+                    >
+                      {busy === "intent" ? "..." : locale === "en" ? "I'm in" : "Я в деле"}
+                    </button>
+                    {!event.hide_count_before ? (
+                      <div className="text-sm text-silver">
+                        {locale === "en" ? "Ready to join:" : "Уже в деле:"}{" "}
+                        <span className="font-bold tabular-nums text-fg">{event.intent_count}</span>
+                      </div>
+                    ) : (
+                      <div className="text-xs uppercase tracking-[0.14em] text-silver">{t.signalBuilding}</div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-3 rounded-xl border border-[#6366F1]/40 bg-[#6366F1]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm leading-snug text-fg">
+                      <span className="font-bold text-[#6366F1]">
+                        {event.hide_count_before
+                          ? locale === "en"
+                            ? "You're in ✓"
+                            : "Вы в деле ✓"
+                          : locale === "en"
+                            ? `You and ${othersCount} more are in!`
+                            : `Вы и ещё ${othersCount} в деле!`}
+                      </span>{" "}
+                      <span className="text-silver">
+                        {locale === "en"
+                          ? "Share the link with friends so even more join."
+                          : "Поделитесь ссылкой с друзьями."}
+                      </span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void onCopy(url)}
+                      className={`${buttonPrimary} shrink-0 px-4 py-2 text-xs`}
+                    >
+                      {copied ? t.copied : t.copyLink}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : null}
+          {phase === "live" && !pressed ? (
+            <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#0B0D14] p-6 sm:static sm:mx-auto sm:aspect-square sm:w-full sm:max-w-[440px] sm:rounded-3xl sm:border sm:border-[#6366F1]/40 sm:shadow-[0_0_60px_rgba(99,102,241,0.35)]">
+              <div className="relative flex flex-1 items-center justify-center">
+                <span className="pointer-events-none absolute h-64 w-64 animate-ping rounded-full bg-[#6366F1]/20 duration-1000" />
+                <span className="pointer-events-none absolute h-56 w-56 animate-pulse rounded-full border border-[#818CF8]/40" />
+                <button
+                  type="button"
+                  onClick={() => void onPresence()}
+                  disabled={busy === "presence"}
+                  className="group relative z-10 flex h-48 w-48 cursor-pointer select-none flex-col items-center justify-center rounded-full border-4 border-[#818CF8] bg-[#6366F1] text-white shadow-[0_0_50px_rgba(99,102,241,0.8)] transition-all duration-150 hover:bg-[#4F46E5] active:scale-95 sm:h-52 sm:w-52"
+                >
+                  <span className="text-2xl font-black uppercase tracking-wider transition-transform group-hover:scale-105 sm:text-3xl">
+                    {t.iAmHere}
+                  </span>
+                  <span className="mt-2 font-mono text-sm font-semibold tabular-nums tracking-widest text-white/85">
+                    00:{String(Math.max(0, secondsLeft)).padStart(2, "0")}
+                  </span>
+                </button>
+              </div>
+              <p className="mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-silver/80">
+                {locale === "ru" ? "15-секундное окно фиксации консенсуса" : "15-second consensus window active"}
+              </p>
             </div>
-          </div>
-        ) : null}
-        {phase === "live" && pressed ? (
-          <p className="mb-4 text-center text-sm uppercase tracking-[0.18em] text-silver">
-            {t.hereNow}: {event.participation_count} · {secondsLeft}
-          </p>
-        ) : null}
-        {showResult ? (
-          <div className="mt-2 flex flex-col gap-4">
-            {after && !pressed ? <p className="text-sm text-silver">{t.windowClosed}</p> : null}
-            <h2 className="font-display text-4xl leading-tight sm:text-5xl">{phrase}</h2>
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-silver">{t.hashLabel}</p>
-              {hash ? (
-                <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-start">
-                  <p className="flex-1 break-all border border-line p-3 text-sm">{hash}</p>
-                  <button type="button" className={buttonGhost} onClick={() => void onCopy(hash)}>
-                    {copied ? t.copied : t.copyHash}
-                  </button>
-                </div>
-              ) : (
-                <p className="mt-2 text-sm text-silver">{t.hashWait}</p>
-              )}
-            </div>
-            <div>
-              <p className="mb-3 text-sm text-silver">{t.cardPreview}</p>
-              <div className="h-[280px] w-[280px] overflow-hidden border border-line">
-                <div className="origin-top-left scale-[0.25925]">
-                  <StoryCard
-                    ref={cardRef}
-                    logo={t.logo}
-                    kicker={t.square}
-                    title={event.title}
-                    when={formatWhen(event.starts_at, locale)}
-                    count={event.participation_count}
-                    phrase={phrase}
-                    hash={hash ?? ""}
-                    url={url}
-                  />
+          ) : null}
+          {phase === "live" && pressed ? (
+            <p className="mb-4 text-center text-sm uppercase tracking-[0.18em] text-silver">
+              {t.hereNow}: {event.participation_count} · {secondsLeft}
+            </p>
+          ) : null}
+          {showResult ? (
+            <div className="mt-2 flex flex-col gap-4">
+              {after && !pressed ? <p className="text-sm text-silver">{t.windowClosed}</p> : null}
+              <h2 className="font-display text-4xl leading-tight sm:text-5xl">{phrase}</h2>
+              <div>
+                <p className="text-xs uppercase tracking-[0.18em] text-silver">{t.hashLabel}</p>
+                {hash ? (
+                  <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <p className="flex-1 break-all border border-line p-3 text-sm">{hash}</p>
+                    <button type="button" className={buttonGhost} onClick={() => void onCopy(hash)}>
+                      {copied ? t.copied : t.copyHash}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="mt-2 text-sm text-silver">{t.hashWait}</p>
+                )}
+              </div>
+              <div>
+                <p className="mb-3 text-sm text-silver">
+                  {locale === "en"
+                    ? "Your participation card (1080×1920) — save and share on social media to mark your presence"
+                    : "Карточка вашего участия (1080×1920) — сохраните и разместите в соцсетях, если хотите поделиться своим присутствием"}
+                </p>
+                <div className="h-[426px] w-[240px] overflow-hidden rounded-xl border border-line shadow-lg">
+                  <div className="origin-top-left scale-[0.2222]">
+                    <StoryCard
+                      ref={cardRef}
+                      slogan={t.slogan}
+                      kicker={t.square}
+                      title={event.title}
+                      when={formatWhen(event.starts_at, locale)}
+                      count={event.participation_count}
+                      phrase={phrase}
+                      hash={hash ?? ""}
+                      url={url}
+                    />
+                  </div>
                 </div>
               </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => void onShareCard()}
+                  disabled={!hash || busy === "share" || busy === "card"}
+                  className={`${buttonPrimary} w-full sm:w-auto`}
+                >
+                  {busy === "share"
+                    ? "..."
+                    : locale === "en"
+                      ? "Share card"
+                      : "Поделиться карточкой"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void onCard()}
+                  disabled={!hash || busy === "card" || busy === "share"}
+                  className={`${buttonGhost} w-full sm:w-auto`}
+                >
+                  {busy === "card" ? t.downloading : t.downloadCard}
+                </button>
+                <Link href="/create" className={`${buttonGhost} w-full sm:w-auto`}>
+                  {t.createYours}
+                </Link>
+                <Link href="/about#support" className={`${buttonGhost} w-full sm:w-auto`}>
+                  {t.support}
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <button type="button" onClick={() => void onCard()} disabled={!hash || busy === "card"} className={`${buttonPrimary} w-full sm:w-auto`}>
-                {busy === "card" ? t.downloading : t.downloadCard}
-              </button>
-              <Link href="/create" className={`${buttonGhost} w-full sm:w-auto`}>
-                {t.createYours}
-              </Link>
-              <Link href="/about#support" className={`${buttonGhost} w-full sm:w-auto`}>
-                {t.support}
-              </Link>
-            </div>
+          ) : null}
+          {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
+        </div>
+        {(event.preview || event.description) ? (
+          <div className="mt-6 border-t border-line/50 pt-5">
+            {event.preview ? (
+              <p className="max-w-3xl text-base font-semibold leading-relaxed text-[#38BDF8]">
+                {event.preview}
+              </p>
+            ) : null}
+            {event.description ? (
+              <p className="mt-3 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-silver">
+                {event.description}
+              </p>
+            ) : null}
           </div>
         ) : null}
-        {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
-      </section>
 
-      <section className="border border-line bg-card p-4 sm:p-6">
-        <h2 className="text-xs uppercase tracking-[0.18em] text-silver">{t.description}</h2>
-        <p className="mt-3 whitespace-pre-wrap leading-relaxed">{event.description}</p>
+        <p className="mt-4 border-t border-line/50 pt-3 text-sm text-silver">
+          {t.when}: <span className="font-medium text-fg">{formatWhen(event.starts_at, locale)}</span>
+        </p>
       </section>
 
       <section ref={shareRef} className="border border-line bg-card p-4 sm:p-6">
         <h2 className="text-xs uppercase tracking-[0.18em] text-silver">{t.share}</h2>
         <p className="mt-3 break-all text-sm">{url}</p>
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end">
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-stretch">
           <QrPanel value={url} />
-          <div className="flex flex-col gap-3">
-            <button type="button" className={buttonGhost} onClick={() => void onCopy(url)}>
+          <div className="flex flex-col justify-between gap-2 sm:w-64">
+            <button
+              type="button"
+              style={{ minHeight: 0 }}
+              className={`${buttonGhost} flex-1 py-1.5 text-xs sm:text-sm`}
+              onClick={() => void onCopy(url)}
+            >
               {copied ? t.copied : t.copyLink}
             </button>
-            <button type="button" className={buttonGhost} onClick={() => downloadQr(shareRef.current, `inotalone-${event.id}-qr.png`)}>
+            <button
+              type="button"
+              style={{ minHeight: 0 }}
+              className={`${buttonGhost} flex-1 py-1.5 text-xs sm:text-sm`}
+              onClick={() => downloadQr(shareRef.current, `inotalone-${event.id}-qr.png`)}
+            >
               {t.downloadQr}
             </button>
             {phase !== "after" ? (
-              <button
-                type="button"
-                className={buttonGhost}
-                onClick={() => downloadIcs({ id: event.id, title: event.title, description: event.description, startsAt: event.starts_at, url })}
-              >
-                {t.addCalendar}
-              </button>
+              <>
+                <a
+                  href={buildGoogleCalendarUrl(event, url, locale)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ minHeight: 0 }}
+                  className={`${buttonGhost} flex-1 py-1.5 text-xs sm:text-sm`}
+                >
+                  {locale === "en" ? "Remind in Google Calendar" : "Напомнить в Google Календарь"}
+                </a>
+                <button
+                  type="button"
+                  style={{ minHeight: 0 }}
+                  className={`${buttonGhost} flex-1 py-1.5 text-xs sm:text-sm`}
+                  onClick={() => downloadIcs({ id: event.id, title: event.title, description: event.description, startsAt: event.starts_at, url })}
+                >
+                  {t.addCalendar}
+                </button>
+              </>
             ) : null}
           </div>
         </div>
+        <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-silver sm:text-sm">
+          {locale === "en"
+            ? "Share this link so more people learn about the event."
+            : "Поделитесь этой ссылкой, чтобы о событии узнало больше людей."}
+        </p>
       </section>
 
       <div>
@@ -371,23 +552,41 @@ export function EventScreen({ id }: { id: string }) {
 
       {createdOpen ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center">
-          <div ref={modalRef} className="w-full max-w-md border border-line bg-card p-5">
-            <h2 className="font-display text-3xl">{t.createdTitle}</h2>
+          <div ref={modalRef} className="relative w-full max-w-md border border-line bg-card p-5">
+            <button
+              type="button"
+              onClick={() => {
+                setCreatedOpen(false);
+                router.replace(`/event/${event.id}`);
+              }}
+              className="hover:border-accent absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-lg text-silver transition-colors hover:text-fg"
+              aria-label={t.close}
+            >
+              ×
+            </button>
+            <h2 className="pr-10 font-display text-3xl">{t.createdTitle}</h2>
             {search.get("local") === "1" ? <p className="mt-3 text-sm leading-relaxed text-silver">{t.savedLocally}</p> : null}
             <p className="mt-3 break-all text-sm">{url}</p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <QrPanel value={url} />
+              <div className="flex flex-col gap-2">
+                <button type="button" className={buttonPrimary} onClick={() => void onCopy(url)}>
+                  {copied ? t.copied : t.copyLink}
+                </button>
+                <button type="button" className={buttonGhost} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
+                  {t.downloadQr}
+                </button>
+              </div>
             </div>
-            <div className="mt-4 flex flex-col gap-3">
-              <button type="button" className={buttonPrimary} onClick={() => void onCopy(url)}>
-                {copied ? t.copied : t.copyLink}
-              </button>
-              <button type="button" className={buttonGhost} onClick={() => downloadQr(modalRef.current, `inotalone-${event.id}-qr.png`)}>
-                {t.downloadQr}
-              </button>
+            <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-silver sm:text-sm">
+              {locale === "en"
+                ? "Share this link so more people learn about the event."
+                : "Поделитесь этой ссылкой, чтобы о событии узнало больше людей."}
+            </p>
+            <div className="mt-4">
               <button
                 type="button"
-                className={buttonGhost}
+                className={`${buttonGhost} w-full`}
                 onClick={() => {
                   setCreatedOpen(false);
                   router.replace(`/event/${event.id}`);

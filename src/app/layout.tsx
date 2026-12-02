@@ -19,8 +19,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const themeScript = `(function(){try{var t=localStorage.getItem("inotalone-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}var l=localStorage.getItem("inotalone-locale");if(l==="ru"||l==="en"){document.documentElement.lang=l}}catch(e){}})();`;
-
 export const metadata: Metadata = {
   title: "INOTALONE",
   description: "Sync pulse room. Join at the scheduled second.",
@@ -44,9 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${jakarta.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="flex min-h-full flex-col font-sans antialiased">
         <Providers>
           <Header />

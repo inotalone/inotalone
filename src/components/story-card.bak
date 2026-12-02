@@ -1,0 +1,151 @@
+"use client";
+
+import { forwardRef } from "react";
+import { QRCodeCanvas } from "qrcode.react";
+
+export const StoryCard = forwardRef<
+  HTMLDivElement,
+  {
+    title: string;
+    when: string;
+    count: number;
+    phrase: string;
+    hash: string;
+    url: string;
+    kicker: string;
+    slogan: string;
+  }
+>(function StoryCard({ title, when, count, phrase, hash, url, kicker, slogan }, ref) {
+  const host = typeof window !== "undefined" ? window.location.host : "inotalone.com";
+  return (
+    <div
+      ref={ref}
+      style={{
+        width: 1080,
+        height: 1920,
+        background: "#0A0A0A",
+        color: "#FFFFFF",
+        boxSizing: "border-box",
+        padding: "80px 64px",
+        fontFamily: 'var(--font-courier), "Courier New", monospace',
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          height: "100%",
+          border: "2px solid rgba(99, 102, 241, 0.4)",
+          boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 50px rgba(99, 102, 241, 0.15)",
+          boxSizing: "border-box",
+          padding: "64px 56px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Top Header */}
+        <div>
+          <div
+            style={{
+              fontFamily: 'var(--font-jakarta), sans-serif',
+              fontSize: 64,
+              lineHeight: 1,
+              fontWeight: 800,
+              letterSpacing: -1,
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+            }}
+          >
+            <span style={{ color: "#9CA3AF" }}>I</span>
+            <span style={{ color: "#FFFFFF" }}>NOT</span>
+            <span style={{ color: "#6366F1" }}>ALONE</span>
+          </div>
+          <div style={{ marginTop: 12, color: "#818CF8", letterSpacing: 6, fontSize: 24, fontWeight: 600, textTransform: "uppercase" }}>
+            {slogan}
+          </div>
+          <div style={{ marginTop: 8, color: "#9CA3AF", fontSize: 20, letterSpacing: 2 }}>
+            {kicker} · Независимый открытый инструмент сопричастности
+          </div>
+        </div>
+
+        {/* Center Content */}
+        <div style={{ margin: "auto 0", display: "flex", flexDirection: "column", gap: 32 }}>
+          <div style={{ color: "#818CF8", fontSize: 24, letterSpacing: 4, textTransform: "uppercase" }}>
+            {when}
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--font-jakarta), sans-serif',
+              fontSize: 72,
+              lineHeight: 1.15,
+              fontWeight: 700,
+              maxHeight: 360,
+              overflow: "hidden",
+            }}
+          >
+            {title}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              padding: "36px 40px",
+              background: "rgba(99, 102, 241, 0.1)",
+              border: "1px solid rgba(99, 102, 241, 0.3)",
+              borderRadius: 24,
+            }}
+          >
+            <div style={{ fontSize: 26, color: "#9CA3AF", textTransform: "uppercase", letterSpacing: 2 }}>
+              {phrase.includes("человек") ? "Нас было" : "We were"}
+            </div>
+            <div
+              style={{
+                fontFamily: 'var(--font-jetbrains), monospace',
+                fontSize: 160,
+                lineHeight: 0.9,
+                fontWeight: 800,
+                color: "#818CF8",
+                textShadow: "0 0 30px rgba(99, 102, 241, 0.5)",
+              }}
+            >
+              {count}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Footer / QR / SHA-256 */}
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 32, borderTop: "1px solid rgba(255, 255, 255, 0.1)", paddingTop: 40 }}>
+          <div style={{ color: "#9CA3AF", fontSize: 18, lineHeight: 1.5, wordBreak: "break-all", maxWidth: 640, fontFamily: 'var(--font-jetbrains), monospace' }}>
+            <span style={{ color: "#6366F1", fontWeight: 700, letterSpacing: 2 }}>SHA-256 SEAL</span>
+            <br />
+            {hash || "—"}
+          </div>
+          <div style={{ background: "#FFFFFF", padding: 16, borderRadius: 16, boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>
+            <QRCodeCanvas value={url} size={210} bgColor="#FFFFFF" fgColor="#0A0A0A" level="M" includeMargin={false} />
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle background site watermark */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 16,
+          right: 32,
+          color: "rgba(255, 255, 255, 0.05)",
+          fontSize: 36,
+          fontWeight: 800,
+          letterSpacing: 4,
+          pointerEvents: "none",
+        }}
+      >
+        {host}
+      </div>
+    </div>
+  );
+});
