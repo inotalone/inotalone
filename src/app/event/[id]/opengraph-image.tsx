@@ -96,25 +96,23 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         }}
       >
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-              <div style={{ display: "flex", fontSize: 40, fontWeight: 900, letterSpacing: "0.06em" }}>
-                <span style={{ color: "#9CA3AF" }}>I</span>
-                <span style={{ color: "#38BDF8" }}>NOT</span>
-                <span style={{ color: "#818CF8" }}>ALONE</span>
-              </div>
-              <div
-                style={{
-                  fontSize: 15,
-                  fontWeight: 700,
-                  letterSpacing: "0.24em",
-                  color: "#FFFFFF",
-                }}
-              >
-                {isEn ? "STRENGTH OF UNITY" : "СИЛА ЕДИНСТВА"}
-              </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ display: "flex", fontSize: 42, fontWeight: 900, letterSpacing: "0.06em" }}>
+              <span style={{ color: "#9CA3AF" }}>I</span>
+              <span style={{ color: "#38BDF8" }}>NOT</span>
+              <span style={{ color: "#818CF8" }}>ALONE</span>
             </div>
-            <div style={{ fontSize: 17, color: "#9CA3AF" }}>
+            <div
+              style={{
+                fontSize: 15,
+                fontWeight: 700,
+                letterSpacing: "0.26em",
+                color: "#FFFFFF",
+              }}
+            >
+              {isEn ? "STRENGTH OF UNITY" : "СИЛА ЕДИНСТВА"}
+            </div>
+            <div style={{ fontSize: 17, color: "#9CA3AF", marginTop: 8 }}>
               {isEn
                 ? "Anonymous, independent consensus tool"
                 : "Анонимный независимый инструмент консенсуса"}
