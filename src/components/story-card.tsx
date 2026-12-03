@@ -66,11 +66,10 @@ export const StoryCard = forwardRef<
         </div>
         <div style={{ fontSize: 24, color: "#9CA3AF", maxWidth: 760, marginTop: 6 }}>
           {isEn
-            ? "An independent open tool for shared presence"
-            : "Независимый открытый инструмент сопричастности"}
+            ? "Anonymous, independent consensus tool"
+            : "Анонимный независимый инструмент консенсуса"}
         </div>
       </div>
-
       {/* Центральный блок: вопрос, я не один, крупная цифра */}
       <div
         style={{
