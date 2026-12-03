@@ -4,10 +4,10 @@ import { Menu, Moon, Search, Sun, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useI18n } from "@/components/providers";
-import { buttonPrimary } from "@/lib/ui";
 import { Logo } from "@/components/logo";
+import { useI18n } from "@/components/providers";
 import { soundManager } from "@/lib/sound";
+import { buttonPrimary } from "@/lib/ui";
 
 const links = [
   { href: "/", key: "home" as const },
@@ -38,7 +38,6 @@ function GlobeBadgeIcon({ lang }: { lang: "ru" | "en" }) {
     </div>
   );
 }
-
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
@@ -65,12 +64,19 @@ export function Header() {
     setSoundEnabled(next);
   }
 
+  function closeMobileSearch() {
+    setMobileSearchOpen(false);
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }
+
   function handleRoomSubmit(e: React.FormEvent) {
     e.preventDefault();
     const clean = roomCode.trim().replace(/^#/, "");
     if (/^\d{4}$/.test(clean)) {
       setMobileMenuOpen(false);
-      setMobileSearchOpen(false);
+      closeMobileSearch();
       router.push(`/event/code/${clean}`);
     }
   }
@@ -87,7 +93,7 @@ export function Header() {
             type="button"
             onClick={() => {
               setMobileMenuOpen((prev) => !prev);
-              setMobileSearchOpen(false);
+              closeMobileSearch();
             }}
             aria-label={mobileMenuOpen ? t.close : "Menu"}
             aria-expanded={mobileMenuOpen}
@@ -100,7 +106,7 @@ export function Header() {
             href="/"
             onClick={() => {
               setMobileMenuOpen(false);
-              setMobileSearchOpen(false);
+              closeMobileSearch();
             }}
             className="shrink-0 origin-center scale-[0.82] min-[390px]:scale-[0.92]"
           >
@@ -110,8 +116,12 @@ export function Header() {
           <button
             type="button"
             onClick={() => {
-              setMobileSearchOpen((prev) => !prev);
-              setMobileMenuOpen(false);
+              if (mobileSearchOpen) {
+                closeMobileSearch();
+              } else {
+                setMobileSearchOpen(true);
+                setMobileMenuOpen(false);
+              }
             }}
             aria-label="Search code"
             className={`inline-flex h-8 w-8 shrink-0 items-center justify-center transition ${
@@ -222,6 +232,7 @@ export function Header() {
             <form onSubmit={handleRoomSubmit} className="relative flex items-center">
               <input
                 type="text"
+                inputMode="numeric"
                 maxLength={4}
                 placeholder={t.enterCodePlaceholder}
                 value={roomCode}
@@ -238,24 +249,25 @@ export function Header() {
           </div>
         </div>
 
-        {/* Выпадающая строка поиска по коду на мобильных (при нажатии на лупу) */}
+        {/* Выпадающая строка поиска по коду на мобильных (16px шрифт без зума + кнопка внутри) */}
         {mobileSearchOpen ? (
-          <form onSubmit={handleRoomSubmit} className="relative flex items-center border-t border-line/60 pt-3 md:hidden">
+          <form onSubmit={handleRoomSubmit} className="flex w-full items-center gap-2 border-t border-line/60 pt-3 md:hidden">
             <input
               type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               maxLength={4}
-              autoFocus
               placeholder={t.enterCodePlaceholder}
               value={roomCode}
               onChange={(e) => setRoomCode(e.target.value.replace(/\D/g, "").slice(0, 4))}
-              className="min-h-11 w-full rounded-xl border border-line bg-card px-4 pr-11 font-mono text-sm text-fg placeholder:text-silver/60"
+              className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-card px-3.5 font-mono text-[16px] text-fg placeholder:text-silver/60"
             />
             <button
               type="submit"
               aria-label="Search code"
-              className="absolute right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#6366F1] text-white"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6366F1] text-white transition active:scale-95"
             >
-              <Search size={15} />
+              <Search size={18} />
             </button>
           </form>
         ) : null}
