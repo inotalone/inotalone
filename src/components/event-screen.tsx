@@ -495,6 +495,7 @@ export function EventScreen({ id }: { id: string }) {
 
           {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
         </div>
+
         {(event.preview || event.description) ? (
           <div className="mt-6 border-t border-line/50 pt-5">
             {event.preview ? (
@@ -566,7 +567,6 @@ export function EventScreen({ id }: { id: string }) {
             : "Поделитесь этой ссылкой, чтобы о событии узнало больше людей."}
         </p>
       </section>
-
       <div>
         <button
           type="button"
@@ -706,21 +706,21 @@ export function EventScreen({ id }: { id: string }) {
                       className={`${fieldClass} mt-2 min-h-24`}
                     />
                   </label>
-                  {error ? {error} : null}
-
-<button type="button" onClick={closeReportModal} className={${buttonGhost} flex-1}>
-{t.close}
-
-<button type="submit" disabled={busy === "report"} className={${buttonPrimary} flex-1}>
-{busy === "report" ? "..." : t.reportSend}
-
-
-
-)}
-,
-document.body,
-)
-: null}
-
-);
+                  {error ? <p className="mt-3 text-xs text-red-400">{error}</p> : null}
+                  <div className="mt-5 flex gap-3">
+                    <button type="button" onClick={closeReportModal} className={`${buttonGhost} flex-1`}>
+                      {t.close}
+                    </button>
+                    <button type="submit" disabled={busy === "report"} className={`${buttonPrimary} flex-1`}>
+                      {busy === "report" ? "..." : t.reportSend}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>,
+            document.body,
+          )
+        : null}
+    </article>
+  );
 }
