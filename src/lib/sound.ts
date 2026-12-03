@@ -28,7 +28,8 @@ export function unlockAudio(): void {
     audioCtx = new Ctx();
   }
 
-  if (audioCtx.state === "suspended") {
+  const state = audioCtx.state as string;
+  if (state === "suspended" || state === "interrupted") {
     audioCtx.resume().catch(() => {});
   }
 
@@ -48,23 +49,24 @@ function bindMobileUnlock(): void {
   listenersBound = true;
 
   const handler = () => {
-    unlockAudio();
-    if (audioCtx && audioCtx.state === "running") {
-      window.removeEventListener("touchstart", handler);
-      window.removeEventListener("pointerdown", handler);
-      window.removeEventListener("click", handler);
+    if (!isSoundMuted()) {
+      unlockAudio();
     }
   };
 
-  window.addEventListener("touchstart", handler, { passive: true });
-  window.addEventListener("pointerdown", handler, { passive: true });
-  window.addEventListener("click", handler, { passive: true });
+  window.addEventListener("touchstart", handler, { passive: true, capture: true });
+  window.addEventListener("pointerdown", handler, { passive: true, capture: true });
+  window.addEventListener("click", handler, { passive: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !isSoundMuted()) {
+      unlockAudio();
+    }
+  });
 }
 
 if (typeof window !== "undefined") {
   bindMobileUnlock();
 }
-
 export function playTickSound(isFinalTen = false): void {
   if (isSoundMuted()) return;
   unlockAudio();
@@ -101,7 +103,8 @@ export async function playPresenceChord(): Promise<void> {
   unlockAudio();
   if (!audioCtx) return;
 
-  if (audioCtx.state === "suspended") {
+  const state = audioCtx.state as string;
+  if (state === "suspended" || state === "interrupted") {
     try {
       await audioCtx.resume();
     } catch {
