@@ -131,8 +131,8 @@ export function HomeScreen() {
 
   const shortIntro =
     locale === "en"
-      ? "An independent open tool for shared presence. Create your own event to seal real consensus..."
-      : "Независимый открытый инструмент сопричастности. Создайте собственное событие, чтобы зафиксировать реальный консенсус...";
+      ? "An anonymous, independent consensus tool. Create your own event to capture real consensus on any question..."
+      : "Анонимный независимый инструмент консенсуса. Создайте собственное событие, чтобы зафиксировать реальный консенсус по любому вопросу...";
       return (
         <div className="flex flex-col gap-4 sm:gap-6">
           {/* 1. Вводный текст */}
@@ -341,7 +341,7 @@ export function HomeScreen() {
         </div>
       </section>
 
-      {/* 6. Минувшие события — свёрнутая гармошка в самом низу */}
+      {/* 6. Архив событий — свёрнутая гармошка в самом низу */}
       {load && past.length > 0 ? (
         <section className="mt-1 border-t border-line/60 pt-4 sm:mt-2 sm:pt-6">
           <button
@@ -351,7 +351,7 @@ export function HomeScreen() {
           >
             <div className="flex items-center gap-2.5 sm:gap-3">
               <h2 className="font-display text-lg text-fg sm:text-2xl">
-                {locale === "en" ? "Past events" : "Минувшие события"}
+                {locale === "en" ? "Events archive" : "Архив событий"}
               </h2>
               <span className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-silver">
                 {past.length}
