@@ -40,6 +40,7 @@ function buildGoogleCalendarUrl(event: SquareEvent, url: string, locale: string)
   });
   return `https://google.com{params.toString()}`;
 }
+
 export function EventScreen({ id }: { id: string }) {
   const { t, locale } = useI18n();
   const now = useNow();
@@ -56,6 +57,7 @@ export function EventScreen({ id }: { id: string }) {
   const [copied, setCopied] = useState(false);
   const [createdOpen, setCreatedOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [reportSubmitted, setReportSubmitted] = useState(false);
   const [reason, setReason] = useState<ReportReason>("spam");
   const [details, setDetails] = useState("");
   const [mounted, setMounted] = useState(false);
@@ -63,7 +65,6 @@ export function EventScreen({ id }: { id: string }) {
   const shareRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const eventRef = useRef<SquareEvent | null>(null);
-
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -264,9 +265,9 @@ export function EventScreen({ id }: { id: string }) {
     setBusy("report");
     setError(null);
     try {
-      const result = await sendReport(event, reason, details);
-      setNotice(result === "local" ? t.reportLocal : t.reportSent);
-      setReportOpen(false);
+      await sendReport(event, reason, details);
+      setDetails("");
+      setReportSubmitted(true);
     } catch {
       setError(t.reportFail);
     } finally {
@@ -274,6 +275,11 @@ export function EventScreen({ id }: { id: string }) {
     }
   }
 
+  function closeReportModal() {
+    setReportOpen(false);
+    setReportSubmitted(false);
+    setError(null);
+  }
   if (missing) {
     return (
       <div className="border border-line bg-card p-6">
@@ -295,6 +301,7 @@ export function EventScreen({ id }: { id: string }) {
     fraud: t.reasonFraud,
     other: t.reasonOther,
   };
+
   return (
     <article className="flex flex-col gap-6">
       {notice ? <p className="border border-line bg-card p-4 text-sm leading-relaxed">{notice}</p> : null}
@@ -383,7 +390,6 @@ export function EventScreen({ id }: { id: string }) {
               </div>
             </>
           ) : null}
-
           {phase === "live" && !pressed ? (
             <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#0B0D14] p-6 sm:static sm:mx-auto sm:aspect-square sm:w-full sm:max-w-[440px] sm:rounded-3xl sm:border sm:border-[#6366F1]/40 sm:shadow-[0_0_60px_rgba(99,102,241,0.35)]">
               <div className="relative flex flex-1 items-center justify-center">
@@ -414,6 +420,7 @@ export function EventScreen({ id }: { id: string }) {
               {t.hereNow}: {event.participation_count} · {secondsLeft}
             </p>
           ) : null}
+
           {showResult ? (
             <div className="mt-2 flex flex-col gap-4">
               {after && !pressed ? <p className="text-sm text-silver">{t.windowClosed}</p> : null}
@@ -488,7 +495,6 @@ export function EventScreen({ id }: { id: string }) {
 
           {error ? <p className="mt-4 border border-line p-3 text-sm">{error}</p> : null}
         </div>
-
         {(event.preview || event.description) ? (
           <div className="mt-6 border-t border-line/50 pt-5">
             {event.preview ? (
@@ -508,6 +514,7 @@ export function EventScreen({ id }: { id: string }) {
           {t.when}: <span className="font-medium text-fg">{formatWhen(event.starts_at, locale)}</span>
         </p>
       </section>
+
       <section ref={shareRef} className="border border-line bg-card p-4 sm:p-6">
         <h2 className="text-xs uppercase tracking-[0.18em] text-silver">{t.share}</h2>
         <p className="mt-3 break-all text-sm">{url}</p>
@@ -561,7 +568,14 @@ export function EventScreen({ id }: { id: string }) {
       </section>
 
       <div>
-        <button type="button" className={buttonGhost} onClick={() => setReportOpen(true)}>
+        <button
+          type="button"
+          className={buttonGhost}
+          onClick={() => {
+            setReportSubmitted(false);
+            setReportOpen(true);
+          }}
+        >
           {t.report}
         </button>
       </div>
@@ -625,41 +639,88 @@ export function EventScreen({ id }: { id: string }) {
 
       {mounted && reportOpen
         ? createPortal(
-            <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6">
-              <form onSubmit={onReport} className="m-auto w-full max-w-[360px] rounded-2xl border border-line bg-card p-5 shadow-2xl sm:max-w-md">
-                <h2 className="font-display text-3xl">{t.reportTitle}</h2>
-                <label className="mt-4 block text-sm text-silver">
-                  {t.reportReason}
-                  <select value={reason} onChange={(item) => setReason(item.target.value as ReportReason)} className={`${fieldClass} mt-2`}>
-                    {reasons.map((item) => (
-                      <option key={item} value={item}>
-                        {reasonLabel[item]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="mt-4 block text-sm text-silver">
-                  {t.reportDetails}
-                  <textarea
-                    maxLength={500}
-                    value={details}
-                    onChange={(item) => setDetails(item.target.value.slice(0, 500))}
-                    className={`${fieldClass} mt-2 min-h-28 py-3`}
-                  />
-                </label>
-                <div className="mt-4 flex flex-col gap-3">
-                  <button type="submit" disabled={busy === "report"} className={buttonPrimary}>
-                    {busy === "report" ? t.reportSending : t.reportSend}
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6"
+              onClick={closeReportModal}
+            >
+              {reportSubmitted ? (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative m-auto w-full max-w-[360px] rounded-2xl border border-line bg-card p-6 text-center shadow-2xl sm:max-w-md"
+                >
+                  <button
+                    type="button"
+                    onClick={closeReportModal}
+                    className="hover:border-accent absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-lg text-silver transition-colors hover:text-fg"
+                    aria-label={t.close}
+                  >
+                    ×
                   </button>
-                  <button type="button" className={buttonGhost} onClick={() => setReportOpen(false)}>
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 text-xl font-bold text-[#38BDF8]">
+                    ✓
+                  </div>
+                  <h2 className="mt-4 font-display text-2xl sm:text-3xl">
+                    {locale === "en" ? "Report received" : "Обращение принято"}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-silver">
+                    {locale === "en"
+                      ? "Thank you for helping keep INOTALONE safe. We strive to maintain a clean space—moderators will review this event shortly."
+                      : "Спасибо за участие в жизни проекта. Мы стремимся сделать INOTALONE безопасным пространством — модераторы проверят это событие в ближайшее время."}
+                  </p>
+                  <button type="button" onClick={closeReportModal} className={`${buttonPrimary} mt-5 w-full`}>
                     {t.close}
                   </button>
                 </div>
-              </form>
-            </div>,
-            document.body,
-          )
-        : null}
-    </article>
-  );
+              ) : (
+                <form
+                  onSubmit={onReport}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative m-auto w-full max-w-[360px] rounded-2xl border border-line bg-card p-5 shadow-2xl sm:max-w-md"
+                >
+                  <button
+                    type="button"
+                    onClick={closeReportModal}
+                    className="hover:border-accent absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-lg text-silver transition-colors hover:text-fg"
+                    aria-label={t.close}
+                  >
+                    ×
+                  </button>
+                  <h2 className="pr-10 font-display text-3xl">{t.reportTitle}</h2>
+                  <label className="mt-4 block text-sm text-silver">
+                    {t.reportReason}
+                    <select value={reason} onChange={(item) => setReason(item.target.value as ReportReason)} className={`${fieldClass} mt-2`}>
+                      {reasons.map((item) => (
+                        <option key={item} value={item}>
+                          {reasonLabel[item]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="mt-4 block text-sm text-silver">
+                    {t.reportDetails}
+                    <textarea
+                      value={details}
+                      onChange={(item) => setDetails(item.target.value)}
+                      rows={3}
+                      maxLength={500}
+                      className={`${fieldClass} mt-2 min-h-24`}
+                    />
+                  </label>
+                  {error ? {error} : null}
+
+<button type="button" onClick={closeReportModal} className={${buttonGhost} flex-1}>
+{t.close}
+
+<button type="submit" disabled={busy === "report"} className={${buttonPrimary} flex-1}>
+{busy === "report" ? "..." : t.reportSend}
+
+
+
+)}
+,
+document.body,
+)
+: null}
+
+);
 }
